@@ -10,10 +10,16 @@ const asyncHandler = (fn) => (req, res, next) => Promise.resolve(fn(req, res, ne
 /**
  * GET /api/workers
  * Listado público de trabajadores verificados
- * Query params: search, tag, limit, skip
+ * Query params: search, tag, lat, lng, distance (en metros), limit, skip
+ * 
+ * Ejemplos:
+ * - GET /api/workers → todos los trabajadores
+ * - GET /api/workers?search=web → búsqueda por texto
+ * - GET /api/workers?lat=4.7&lng=-74.0&distance=50000 → geofiltrado (50 km)
+ * - GET /api/workers?lat=4.7&lng=-74.0&distance=50000&tag=Web → geofiltrado + etiqueta
  */
 router.get('/', asyncHandler(async (req, res) => {
-  const { search = '', tag = '', limit = 20, skip = 0 } = req.query;
+  const { search = '', tag = '', lat, lng, distance = 50000, limit = 20, skip = 0 } = req.query;
   
   const query = { verified: true };
   
@@ -30,6 +36,30 @@ router.get('/', asyncHandler(async (req, res) => {
   // Filtro por etiqueta
   if (tag && tag.trim() && tag !== 'Todos') {
     query.tags = tag;
+  }
+
+  // Geofiltrado por proximidad (requiere lat y lng)
+  if (lat && lng) {
+    const userLat = parseFloat(lat);
+    const userLng = parseFloat(lng);
+    const maxDistance = parseInt(distance) || 50000;
+
+    if (!isNaN(userLat) && !isNaN(userLng)) {
+      query.$expr = {
+        $lte: [
+          {
+            $sqrt: {
+              $add: [
+                { $pow: [{ $subtract: ['$latitude', userLat] }, 2] },
+                { $pow: [{ $subtract: ['$longitude', userLng] }, 2] }
+              ]
+            }
+          },
+          // Conversión aproximada: 1 grado ≈ 111 km
+          maxDistance / 111000
+        ]
+      };
+    }
   }
 
   const workers = await Worker

@@ -90,6 +90,12 @@ workerSchema.index({ tags: 1 });
 workerSchema.index({ userId: 1 });
 workerSchema.index({ verified: 1 });
 
+// Índice geoespacial para queries de proximidad (opcional - si usas $near)
+// Nota: El endpoint actual usa cálculo manual de distancia Euclidiana
+// Si quieres usar MongoDB's $near operator, descomentar y cambiar a GeoJSON:
+// workerSchema.index({ 'location': '2dsphere' });
+// Y cambiar los campos a: location: { type: 'Point', coordinates: [lng, lat] }
+
 // Método para actualizar timestamp
 workerSchema.pre('save', function(next) {
   this.updatedAt = new Date();

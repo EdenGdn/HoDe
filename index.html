@@ -106,6 +106,12 @@
             </form>
           </div>
         </div>
+
+        <!-- Worker profile editor (hidden for clients) -->
+        <div id="worker-profile-panel" class="dashboard__worker-profile dashboard__worker-profile--hidden" style="margin-top: 2rem; padding: 2rem; background: #fafafa; border-radius: 12px; border: 1px solid #e5e7eb;">
+          <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 600;">👨‍💼 Perfil Profesional</h3>
+          <form id="worker-profile-form"></form>
+        </div>
       </div>
     </section>
 
@@ -850,11 +856,13 @@
   <script src="js/modules/ui-panels.js"></script>
   <script src="js/modules/geolocation.js"></script>
   <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/worker-profile-editor.js"></script>
   <script src="js/modules/testimonials.js"></script>
   <script src="js/modules/notifications.js"></script>
   <script src="js/modules/public-profile.js"></script>
   <script src="js/modules/payments.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/modules/geolocation-workers.js"></script>
   <script src="js/modules/map-search.js"></script>
   <script src="js/modules/admin-panel.js"></script>
   <script src="js/modules/hiring-history.js"></script>

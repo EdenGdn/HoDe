@@ -705,6 +705,10 @@ function initAuth() {
   window.HodeAuth = {
     isAuthenticated: function() { return Boolean(readSession()); },
     getSession: function() { return readSession(); },
+    getCurrentUser: function() {
+      const session = readSession();
+      return session ? session.user : null;
+    },
     logout: async function() {
       try { await window.HodeApi.logout(); } catch (error) { /* noop */ }
       localStorage.removeItem(STORAGE_SESSION);

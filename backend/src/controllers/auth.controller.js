@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import Worker from '../models/Worker.js';
 import { signAccessToken, signRefreshToken } from '../lib/jwt.js';
 import { env } from '../config/env.js';
 
@@ -53,6 +54,32 @@ export async function register(req, res) {
       password,
       role: finalRole
     });
+
+    // Si es trabajador, crear perfil skeleton automáticamente
+    if (finalRole === 'worker') {
+      try {
+        await Worker.create({
+          userId: user._id,
+          name: username.trim(),
+          specialty: 'Sin especificar',
+          city: 'Sin especificar',
+          bio: 'Profesional verificado en HoDe.',
+          latitude: 0,
+          longitude: 0,
+          tags: [],
+          rating: 5.0,
+          reviewsCount: 0,
+          hourlyRate: '$0/h',
+          responseTime: 'Sin especificar',
+          avatar: '',
+          verified: false
+        });
+        console.log(`✓ Worker skeleton creado para userId: ${user._id}`);
+      } catch (error) {
+        console.warn(`⚠️ Error creando Worker skeleton: ${error.message}`);
+        // No fallar si hay error creando Worker, el usuario se registró correctamente
+      }
+    }
 
     // Generar tokens JWT
     const payload = {

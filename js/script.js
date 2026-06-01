@@ -4,11 +4,13 @@ document.addEventListener('DOMContentLoaded', function() {
   initAuth();
   initHeader();
   initLuminicCursor();
+  initGeolocationWorkers(); // Cargar trabajadores dinámicos con geolocalización
   initWorkers();
   initMessages();
   initUiPanels();
   initGeolocation();
   initDashboard();
+  initWorkerProfileEditor(); // Editor de perfil para trabajadores
   initTestimonials();
   initNotifications();
   initPublicProfile();

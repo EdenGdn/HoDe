@@ -142,6 +142,12 @@ function initWorkers() {
     return;
   }
 
+  // Si el grid ya fue renderizado por geolocation-workers (tiene hijos), no sobrescribir
+  if (grid.children.length > 0 && grid.querySelector('.professional-card')) {
+    console.log('✓ Profesionales ya cargados dinámicamente. Workers.js en modo compatibilidad.');
+    return;
+  }
+
   let workers = fallbackWorkers.slice();
   let query = '';
   let activeTag = 'Todos';
