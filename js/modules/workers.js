@@ -408,12 +408,26 @@ function initWorkers() {
 
   async function loadWorkersFromApi() {
     if (!window.HodeApi) {
+      console.warn('HodeApi no disponible, usando datos locales');
       return;
     }
 
+    // Mostrar estado de carga
+    grid.innerHTML = `
+      <div class="professionals__empty">
+        <p>⏳ Cargando profesionales disponibles...</p>
+      </div>
+    `;
+
     try {
       const response = await window.HodeApi.listWorkers({ search: '', tag: '' });
-      if (!Array.isArray(response) || !response.length) {
+      
+      if (!Array.isArray(response)) {
+        throw new Error('Formato de respuesta inválido');
+      }
+
+      if (!response.length) {
+        console.warn('No hay trabajadores en la API, usando fallback local');
         return;
       }
 
@@ -423,12 +437,31 @@ function initWorkers() {
       renderGrid();
       syncWorkerRegistry();
     } catch (error) {
-      // Si la API no está disponible, usamos fallback local.
+      console.error('Error al cargar profesionales desde API:', error);
+      
+      // Mostrar mensaje de error
+      grid.innerHTML = `
+        <div class="professionals__empty">
+          <h3>⚠️ No pudimos cargar los profesionales en este momento</h3>
+          <p>Estamos mostrando una lista de ejemplo. Intenta recargar la página más tarde.</p>
+        </div>
+      `;
+
+      // Usar fallback: Mostrar trabajadores de ejemplo después de un pequeño delay
+      setTimeout(() => {
+        recalculateTags();
+        renderFilters();
+        renderGrid();
+        syncWorkerRegistry();
+      }, 800);
     }
   }
 
+  // Inicializar interfaz con fallback local
   syncWorkerRegistry();
   renderFilters();
   renderGrid();
+  
+  // Intentar cargar desde la API
   loadWorkersFromApi();
 }
