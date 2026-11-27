@@ -1,0 +1,29 @@
+/* Notificaciones: campana discreta con panel emergente. Solo con sesión iniciada. */
+.chat-dock { display: none !important; }
+body.is-authenticated .chat-dock {
+  display: block !important;
+  position: fixed; top: auto; transform: none; overflow: visible;
+  right: 1rem; bottom: calc(68px + env(safe-area-inset-bottom));
+  width: auto; border-radius: var(--radius-pill); background: transparent; box-shadow: none; z-index: 1160;
+}
+.chat-dock:hover, .chat-dock:focus-within { width: auto; }
+.chat-dock__handle {
+  position: relative; float: none; display: grid; place-items: center;
+  width: 48px; height: 48px; border: 1px solid var(--border-strong); border-radius: 50%;
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-md); cursor: pointer;
+}
+.chat-dock__handle:hover { background: var(--surface-muted); }
+.chat-dock__handle .icon { width: 22px; height: 22px; }
+.chat-dock__badge { position: absolute; top: -4px; right: -4px; }
+.chat-dock__body {
+  display: none; position: absolute; right: 0; bottom: 58px; margin: 0; padding: 0;
+  width: min(340px, calc(100vw - 2rem)); max-height: min(60vh, 420px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);
+}
+.chat-dock:focus-within .chat-dock__body, .chat-dock:hover .chat-dock__body { display: block; }
+.chat-dock__body h3 { margin: 0; }
+.chat-dock__item { display: block; width: 100%; background: var(--surface); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; font: inherit; color: var(--text); }
+.chat-dock__item:hover { background: var(--surface-muted); }
+.chat-dock__item--unread { background: var(--brand-50); }
+.chat-dock__empty { padding: var(--spacing-md); color: var(--text-muted); font-size: var(--text-sm); }
+@media (min-width: 900px) { body.is-authenticated .chat-dock { bottom: 5.25rem; right: 1.5rem; } }

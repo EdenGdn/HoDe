@@ -13,13 +13,6 @@ function initTestimonials() {
 
   var selectedRating = 5;
 
-  // Hardcoded base testimonials (always shown first)
-  var baseTestimonials = [
-    { id: 'base-1', userName: 'Juan Pérez', userRole: 'Emprendedor', text: 'Encontré un desarrollador excelente en menos de una hora. El proceso fue muy sencillo y el resultado superó mis expectativas.', rating: 5 },
-    { id: 'base-2', userName: 'Laura Martínez', userRole: 'Dueña de casa', text: 'La verificación de profesionales me dio mucha confianza. Contraté a alguien para reparar mi casa y todo salió perfecto.', rating: 5 },
-    { id: 'base-3', userName: 'Roberto Sánchez', userRole: 'Plomero certificado', text: 'Como profesional, HoDe me ha permitido encontrar más clientes. La plataforma es intuitiva y segura.', rating: 5 }
-  ];
-
   var userReviews = [];
 
   function starString(rating) {
@@ -39,7 +32,11 @@ function initTestimonials() {
   }
 
   function renderTestimonials() {
-    var all = baseTestimonials.concat(userReviews);
+    var all = userReviews;
+    if (!all.length) {
+      grid.innerHTML = '<p class="testimonials__empty">Todavía no hay reseñas. Comparte tu experiencia y ayuda a otras personas a decidir.</p>';
+      return;
+    }
     grid.innerHTML = all.map(function(review) {
       var isOwn = typeof review.id === 'number' && review.userId;
       var session = window.HodeAuth && window.HodeAuth.getSession ? window.HodeAuth.getSession() : null;
@@ -165,13 +162,11 @@ function initTestimonials() {
   async function loadReviews() {
     try {
       var reviews = await window.HodeApi.listReviews();
-      if (Array.isArray(reviews) && reviews.length) {
-        userReviews = reviews;
-        renderTestimonials();
-      }
+      userReviews = Array.isArray(reviews) ? reviews : [];
     } catch (error) {
-      // API not available, keep base testimonials
+      userReviews = [];
     }
+    renderTestimonials();
   }
 
   window.addEventListener('hode:authCompleted', function() {

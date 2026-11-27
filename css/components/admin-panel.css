@@ -1,17 +1,14 @@
 /* ── Panel de administración ── */
 
 .admin-panel {
-  background: linear-gradient(180deg, oklch(92% 0.05 260), oklch(90% 0.06 250));
+  background: var(--surface-muted);
 }
-
 .admin-panel--hidden { display: none; }
-
 .admin-panel__title {
   text-align: center;
   font-size: 2rem;
   margin-bottom: var(--spacing-lg);
 }
-
 /* Stats grid */
 .admin-panel__stats {
   display: grid;
@@ -19,10 +16,9 @@
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);
 }
-
 .admin-stat {
-  background: oklch(99% 0.005 240);
-  border: 1px solid oklch(92% 0.03 240);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-lg);
   text-align: center;
@@ -30,7 +26,6 @@
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 .admin-stat:hover {
-  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
 }
 .admin-stat strong {
@@ -46,16 +41,14 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-
 /* Tabs */
 .admin-panel__tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 2px solid oklch(90% 0.03 240);
+  border-bottom: 2px solid var(--border);
   margin-bottom: var(--spacing-lg);
   flex-wrap: wrap;
 }
-
 .admin-panel__tab {
   padding: var(--spacing-sm) var(--spacing-md);
   background: transparent;
@@ -76,13 +69,12 @@
   border-bottom-color: var(--primary-color);
   font-weight: 600;
 }
-
 /* Content area */
 .admin-panel__content {
   min-height: 200px;
-  background: oklch(99% 0.005 240);
+  background: var(--surface);
   border-radius: var(--border-radius-lg);
-  border: 1px solid oklch(92% 0.03 240);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   padding: var(--spacing-md);
 }
@@ -92,38 +84,35 @@
   padding: var(--spacing-xl) 0;
   color: var(--text-light);
 }
-.admin-panel__error { color: oklch(55% 0.22 25); }
-
+.admin-panel__error { color: oklch(55% 0.176 25); }
 /* Table */
 .admin-table-wrap {
   overflow-x: auto;
   border-radius: var(--border-radius-lg);
-  border: 1px solid oklch(90% 0.03 240);
+  border: 1px solid var(--border);
 }
-
 .admin-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
 }
 .admin-table th {
-  background: oklch(95% 0.03 240);
+  background: var(--surface-muted);
   padding: var(--spacing-sm) var(--spacing-md);
   text-align: left;
   font-weight: 600;
   color: var(--text-color);
-  border-bottom: 2px solid oklch(88% 0.04 240);
+  border-bottom: 2px solid var(--border);
   white-space: nowrap;
 }
 .admin-table td {
   padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: 1px solid oklch(93% 0.02 240);
+  border-bottom: 1px solid var(--border);
   color: var(--text-color);
 }
 .admin-table tr:hover td {
-  background: oklch(97% 0.02 240);
+  background: var(--surface);
 }
-
 /* Status badges */
 .admin-badge {
   display: inline-block;
@@ -132,28 +121,26 @@
   font-size: 0.76rem;
   font-weight: 600;
 }
-.admin-badge--success { background: oklch(88% 0.1 150); color: oklch(35% 0.12 150); }
-.admin-badge--info { background: oklch(90% 0.08 240); color: oklch(40% 0.14 240); }
-.admin-badge--warn { background: oklch(90% 0.12 80); color: oklch(40% 0.14 80); }
-.admin-badge--danger { background: oklch(90% 0.1 25); color: oklch(42% 0.16 25); }
-
+.admin-badge--success { background: oklch(88% 0.080 150); color: oklch(35% 0.096 150); }
+.admin-badge--info { background: var(--surface-muted); color: oklch(40% 0.115 262); }
+.admin-badge--warn { background: var(--surface-muted); color: oklch(40% 0.112 80); }
+.admin-badge--danger { background: var(--surface-muted); color: oklch(42% 0.128 25); }
 /* Responsive */
 @media (max-width: 600px) {
   .admin-panel__stats { grid-template-columns: repeat(2, 1fr); }
   .admin-table { font-size: 0.8rem; }
   .admin-table th, .admin-table td { padding: 6px 10px; }
 }
-
 /* ── Dark mode ── */
-[data-theme="dark"] .admin-panel { background: linear-gradient(180deg, oklch(17% 0.02 260), oklch(15% 0.03 250)); }
-[data-theme="dark"] .admin-stat { background: oklch(22% 0.02 240); border-color: oklch(32% 0.04 240); }
-[data-theme="dark"] .admin-stat strong { color: oklch(72% 0.18 240); }
-[data-theme="dark"] .admin-stat span { color: oklch(60% 0.04 240); }
-[data-theme="dark"] .admin-panel__tabs { border-color: oklch(35% 0.04 240); }
-[data-theme="dark"] .admin-panel__tab { color: oklch(60% 0.04 240); }
-[data-theme="dark"] .admin-panel__tab.is-active { color: oklch(72% 0.18 240); border-bottom-color: oklch(72% 0.18 240); }
-[data-theme="dark"] .admin-panel__content { background: oklch(20% 0.02 240); border-color: oklch(32% 0.04 240); }
-[data-theme="dark"] .admin-table-wrap { border-color: oklch(32% 0.04 240); }
-[data-theme="dark"] .admin-table th { background: oklch(25% 0.02 240); border-color: oklch(35% 0.04 240); color: oklch(85% 0.02 240); }
-[data-theme="dark"] .admin-table td { border-color: oklch(30% 0.03 240); color: oklch(80% 0.02 240); }
-[data-theme="dark"] .admin-table tr:hover td { background: oklch(28% 0.03 240); }
+[data-theme="dark"] .admin-panel { background: oklch(17% 0.006 260); }
+[data-theme="dark"] .admin-stat { background: oklch(22% 0.006 260); border-color: oklch(32% 0.012 260); }
+[data-theme="dark"] .admin-stat strong { color: oklch(72% 0.139 262); }
+[data-theme="dark"] .admin-stat span { color: oklch(60% 0.012 260); }
+[data-theme="dark"] .admin-panel__tabs { border-color: oklch(35% 0.012 260); }
+[data-theme="dark"] .admin-panel__tab { color: oklch(60% 0.012 260); }
+[data-theme="dark"] .admin-panel__tab.is-active { color: oklch(72% 0.139 262); border-bottom-color: oklch(72% 0.139 262); }
+[data-theme="dark"] .admin-panel__content { background: oklch(20% 0.006 260); border-color: oklch(32% 0.012 260); }
+[data-theme="dark"] .admin-table-wrap { border-color: oklch(32% 0.012 260); }
+[data-theme="dark"] .admin-table th { background: oklch(25% 0.006 260); border-color: oklch(35% 0.012 260); color: oklch(85% 0.006 260); }
+[data-theme="dark"] .admin-table td { border-color: oklch(30% 0.009 260); color: oklch(80% 0.006 260); }
+[data-theme="dark"] .admin-table tr:hover td { background: oklch(28% 0.009 260); }

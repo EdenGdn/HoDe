@@ -1,73 +1,43 @@
-// HoDe Service Worker – cache-first for static, network-only for API
-var CACHE_NAME = 'hode-v1';
-var STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/css/styles.css',
-  '/js/script.js',
-  '/js/polyfills.js',
-  '/manifest.json'
-];
+/* HoDe · Service Worker
+   - Navegación y archivos propios: red primero (los despliegues se ven de inmediato), caché como respaldo sin conexión.
+   - /api/*: nunca se cachea (datos de usuarios y sesiones).
+   Cambia VERSION al modificar este archivo. */
+var VERSION = 'v3';
+var CACHE_NAME = 'hode-' + VERSION;
+var PRECACHE = ['/', '/offline.html', '/manifest.json', '/icons/icon-192.png', '/icons/icon.svg'];
 
-self.addEventListener('install', function(event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(STATIC_ASSETS);
-    })
-  );
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(PRECACHE); }));
   self.skipWaiting();
 });
 
-self.addEventListener('activate', function(event) {
+self.addEventListener('activate', function (event) {
   event.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(
-        keys.filter(function(k) { return k !== CACHE_NAME; }).map(function(k) { return caches.delete(k); })
-      );
-    })
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (key) { return key !== CACHE_NAME; }).map(function (key) { return caches.delete(key); }));
+    }).then(function () { return self.clients.claim(); })
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', function(event) {
-  var url = new URL(event.request.url);
-  // Network-only for API calls
-  if (url.pathname.startsWith('/api/')) return;
+self.addEventListener('fetch', function (event) {
+  var request = event.request;
+  var url = new URL(request.url);
+
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.indexOf('/api/') === 0) return;
+
   event.respondWith(
-    caches.match(event.request).then(function(cached) {
-      return cached || fetch(event.request).then(function(response) {
-        if (response.ok) {
-          var clone = response.clone();
-          caches.open(CACHE_NAME).then(function(cache) { cache.put(event.request, clone); });
-        }
-        return response;
+    fetch(request).then(function (response) {
+      if (response.ok) {
+        var copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+      }
+      return response;
+    }).catch(function () {
+      return caches.match(request).then(function (cached) {
+        if (cached) return cached;
+        if (request.mode === 'navigate') return caches.match('/offline.html');
+        return new Response('', { status: 504, statusText: 'Sin conexión' });
       });
-    }).catch(function() {
-      if (event.request.mode === 'navigate') return caches.match('/index.html');
-    })
-  );
-});
-
-// Push notifications
-self.addEventListener('push', function(event) {
-  var data = { title: 'HoDe', body: 'Tienes una nueva notificación' };
-  if (event.data) {
-    try { data = event.data.json(); } catch (e) { data.body = event.data.text(); }
-  }
-  event.waitUntil(
-    self.registration.showNotification(data.title || 'HoDe', {
-      body: data.body || '',
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png'
-    })
-  );
-});
-
-self.addEventListener('notificationclick', function(event) {
-  event.notification.close();
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window' }).then(function(list) {
-      if (list.length) { list[0].focus(); } else { self.clients.openWindow('/'); }
     })
   );
 });

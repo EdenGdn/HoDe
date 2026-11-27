@@ -1,58 +1,11 @@
-/* Estilos para el footer */
-.footer {
-  background-color: var(--text-color);
-  color: white;
-  padding: var(--spacing-xl) 0 var(--spacing-lg);
-}
-
-.footer__container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--spacing-lg);
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.footer__section h3 {
-  margin-bottom: var(--spacing-md);
-  font-size: 1.1rem;
-}
-
-.footer__links {
-  list-style: none;
-  padding: 0;
-}
-
-.footer__link {
-  color: oklch(80% 0.1 240);
-  margin-bottom: var(--spacing-sm);
-  transition: color var(--transition-fast);
-}
-
-.footer__link:hover {
-  color: white;
-}
-
-.footer__social {
-  display: flex;
-  gap: var(--spacing-md);
-}
-
-.footer__social-link {
-  color: white;
-  font-size: 1.5rem;
-  transition: transform var(--transition-fast);
-}
-
-.footer__social-link:hover {
-  transform: scale(1.1);
-}
-
-.footer__bottom {
-  margin-top: var(--spacing-xl);
-  padding-top: var(--spacing-lg);
-  border-top: 1px solid oklch(30% 0.05 240);
-  text-align: center;
-  color: oklch(70% 0.1 240);
-  font-size: 0.9rem;
-}
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: var(--spacing-xxl) 0 calc(var(--spacing-xl) + 5.5rem); }
+.footer__container { display: grid; gap: var(--spacing-xl); }
+.footer__brand { display: grid; gap: 0.5rem; max-width: 26rem; }
+.footer__brand h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.footer__brand p { color: var(--text-muted); font-size: var(--text-sm); }
+.footer__section h3 { font-size: var(--text-sm); font-weight: 700; margin-bottom: var(--spacing-sm); }
+.footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.footer__link { display: inline-block; padding: 0.35rem 0; color: var(--text-muted); font-size: var(--text-sm); text-decoration: none; background: none; border: 0; font-family: inherit; cursor: pointer; }
+.footer__link:hover { color: var(--text); text-decoration: underline; }
+.footer__bottom { margin-top: var(--spacing-xl); padding-top: var(--spacing-lg); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-xs); }
+@media (min-width: 768px) { .footer__container { grid-template-columns: 2fr 1fr 1fr; } }

@@ -100,7 +100,7 @@ function initMessages() {
     return (messages || []).map(function(message) {
       return {
         id: message.id,
-        from: message.from === 'user' ? 'me' : 'worker',
+        from: message.from === 'user' ? 'me' : message.from === 'system' ? 'system' : 'worker',
         text: message.content,
         workerName: workerName
       };
@@ -110,6 +110,7 @@ function initMessages() {
   function runBubbleAnimation() {
     workspace.classList.remove('is-opening');
     window.requestAnimationFrame(function() {
+  var esc = window.HodeUtil.esc;
       workspace.classList.add('is-opening');
       window.setTimeout(function() {
         workspace.classList.remove('is-opening');
@@ -126,8 +127,8 @@ function initMessages() {
       chatDockList.innerHTML = notifications.map(function(notification) {
         return `
           <button type="button" class="chat-dock__item" data-kind="${notification.kind}" ${notification.action ? `data-notification-action="${notification.action}"` : ''}>
-            <strong>${notification.title}</strong>
-            <small>${notification.text}</small>
+            <strong>${esc(notification.title)}</strong>
+            <small>${esc(notification.text)}</small>
           </button>
         `;
       }).join('');
@@ -141,8 +142,8 @@ function initMessages() {
       const activeClass = currentWorker && currentWorker.id === id ? 'is-active' : '';
       return `
         <button type="button" class="messages__thread ${activeClass}" data-thread-id="${id}">
-          <strong>${meta.workerName || 'Profesional'}</strong>
-          <small>${meta.text || 'Conversación sin mensajes'}</small>
+          <strong>${esc(meta.workerName || 'Profesional')}</strong>
+          <small>${esc(meta.text || 'Conversación sin mensajes')}</small>
         </button>
       `;
     }).join('');
@@ -152,8 +153,8 @@ function initMessages() {
       const meta = chat.length ? chat[chat.length - 1] : { workerName: 'Profesional', text: '' };
       return `
         <button type="button" class="chat-dock__item" data-kind="chat" data-thread-id="${id}">
-          <strong>${meta.workerName || 'Profesional'}</strong>
-          <small>${meta.text || 'Conversación sin mensajes'}</small>
+          <strong>${esc(meta.workerName || 'Profesional')}</strong>
+          <small>${esc(meta.text || 'Conversación sin mensajes')}</small>
         </button>
       `;
     });
@@ -161,8 +162,8 @@ function initMessages() {
     chatDockList.innerHTML = notifications.map(function(notification) {
       return `
         <button type="button" class="chat-dock__item" data-kind="${notification.kind}" ${notification.action ? `data-notification-action="${notification.action}"` : ''}>
-          <strong>${notification.title}</strong>
-          <small>${notification.text}</small>
+          <strong>${esc(notification.title)}</strong>
+          <small>${esc(notification.text)}</small>
         </button>
       `;
     }).join('') + chatNotifications.join('');
@@ -181,7 +182,7 @@ function initMessages() {
     workerNameNode.textContent = `Chat con ${currentWorker.name}`;
     conversation.innerHTML = chat.map(message => `
       <article class="messages__bubble messages__bubble--${message.from}">
-        ${message.text}
+        ${esc(message.text)}
       </article>
     `).join('');
 
@@ -237,40 +238,31 @@ function initMessages() {
     renderThreads();
     renderConversation();
 
-    // Simulate worker auto-reply after short delay
-    simulateWorkerReply(currentWorker, currentChatId);
   }
 
-  function simulateWorkerReply(worker, chatId) {
-    var workerLocal = worker;
-    var replies = [
-      'Entendido, déjame revisarlo y te respondo en breve.',
-      '¡Gracias por escribir! ¿Tienes más detalles sobre lo que necesitas?',
-      'Perfecto, puedo ayudarte con eso. ¿Cuándo te queda bien?',
-      'Anotado. Te envío una cotización en un momento.',
-      'Claro, cuéntame más para darte una solución precisa.'
-    ];
-    if (typingNode) {
-      typingNode.textContent = workerLocal.name.split(' ')[0] + ' está escribiendo...';
-    }
-
-    setTimeout(function() {
-      if (typingNode) typingNode.textContent = '';
-      var replyText = replies[Math.floor(Math.random() * replies.length)];
-      var localChat = chatsByWorker.get(workerLocal.id) || [];
-      localChat.push({ id: Date.now(), from: 'worker', text: replyText, workerName: workerLocal.name });
-      chatsByWorker.set(workerLocal.id, localChat);
-      renderThreads();
-      if (currentWorker && currentWorker.id === workerLocal.id) {
+  /* Respuestas reales: mientras hay un chat abierto se consulta el servidor cada 8 s. */
+  setInterval(async function () {
+    if (!currentWorker || !currentChatId || document.hidden) return;
+    try {
+      const apiMessages = await window.HodeApi.getMessages(currentChatId);
+      const known = (chatsByWorker.get(currentWorker.id) || []).length;
+      if (apiMessages.length !== known) {
+        chatsByWorker.set(currentWorker.id, mapMessages(apiMessages, currentWorker.name));
+        renderThreads();
         renderConversation();
       }
-    }, 1500 + Math.random() * 1500);
-  }
+    } catch (error) { /* sin conexión: se reintenta en el siguiente ciclo */ }
+  }, 8000);
 
   window.addEventListener('hode:startChat', function(event) {
     const worker = event.detail && event.detail.worker;
     if (!worker) {
       return;
+    }
+
+    /* Track contact for analytics */
+    if (window.HodeApi && worker.id) {
+      window.HodeApi.trackWorkerContact(worker.id).catch(function() {});
     }
 
     if (!window.HodeAuth || !window.HodeAuth.isAuthenticated()) {

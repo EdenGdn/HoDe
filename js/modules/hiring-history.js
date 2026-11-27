@@ -35,10 +35,10 @@ function initHiringHistory() {
       var statusCls = h.status === 'completed' ? 'success' : h.status === 'active' ? 'info' : h.status === 'pending' ? 'warn' : 'danger';
       var actions = '';
       if (h.status === 'pending') {
-        actions = '<button class="btn btn--sm btn--primary" data-hiring-action="pay" data-id="' + h.id + '">💳 Pagar</button>' +
+        actions = '<button class="btn btn--sm btn--primary" data-hiring-action="pay" data-id="' + h.id + '">Pagar</button>' +
           '<button class="btn btn--sm btn--danger" data-hiring-action="cancel" data-id="' + h.id + '">Cancelar</button>';
       } else if (h.status === 'active') {
-        actions = '<button class="btn btn--sm btn--success" data-hiring-action="complete" data-id="' + h.id + '">✓ Completar</button>';
+        actions = '<button class="btn btn--sm btn--success" data-hiring-action="complete" data-id="' + h.id + '">Completar</button>';
       }
       return '<div class="hiring-card">' +
         '<div class="hiring-card__header">' +
@@ -92,6 +92,14 @@ function initHiringHistory() {
   });
 
   window.addEventListener('hode:paymentCompleted', load);
+  /* Al abrir la pestaña (o recargar con sesión ya abierta) se vuelve a cargar el historial. */
+  window.addEventListener('hode:refreshHistory', load);
+  setTimeout(function () {
+    if (window.HodeAuth && window.HodeAuth.getSession && window.HodeAuth.getSession()) {
+      section.classList.remove('hiring-history--hidden');
+      load();
+    }
+  }, 300);
   window.addEventListener('hode:authCompleted', function() {
     section.classList.remove('hiring-history--hidden');
     load();

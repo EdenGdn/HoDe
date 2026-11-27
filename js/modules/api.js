@@ -1,34 +1,7 @@
 // Cliente API central para HoDe
 (function () {
-  const API_BASE = window.API_URL || 'http://localhost:3000';
+  const API_BASE = window.HodeApiBase || 'http://localhost:4000';
   const ACCESS_TOKEN_KEY = 'hode_access_token';
-  const REQUEST_TIMEOUT = 15000;
-
-  // ── Toast notification system ──
-  var toastContainer = null;
-  function ensureToastContainer() {
-    if (toastContainer) return toastContainer;
-    toastContainer = document.createElement('div');
-    toastContainer.id = 'hode-toast-container';
-    toastContainer.style.cssText = 'position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none;';
-    document.body.appendChild(toastContainer);
-    return toastContainer;
-  }
-
-  function showToast(message, type) {
-    var container = ensureToastContainer();
-    var toast = document.createElement('div');
-    var bg = type === 'error' ? '#ef4444' : type === 'warning' ? '#f59e0b' : '#22c55e';
-    toast.style.cssText = 'pointer-events:auto;padding:12px 20px;border-radius:8px;color:#fff;font:500 0.9rem/1.4 Inter,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.15);transform:translateX(120%);transition:transform .3s ease,opacity .3s ease;max-width:340px;background:' + bg;
-    toast.textContent = message;
-    container.appendChild(toast);
-    requestAnimationFrame(function () { toast.style.transform = 'translateX(0)'; });
-    setTimeout(function () {
-      toast.style.transform = 'translateX(120%)';
-      toast.style.opacity = '0';
-      setTimeout(function () { toast.remove(); }, 300);
-    }, 4000);
-  }
 
   function getAccessToken() {
     return localStorage.getItem(ACCESS_TOKEN_KEY) || '';
@@ -57,27 +30,11 @@
       }
     }
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT);
-
-    let response;
-    try {
-      response = await fetch(`${API_BASE}${path}`, {
-        ...requestOptions,
-        headers,
-        credentials: 'include',
-        signal: controller.signal
-      });
-    } catch (fetchError) {
-      clearTimeout(timeoutId);
-      if (fetchError.name === 'AbortError') {
-        showToast('El servidor tardó demasiado en responder.', 'warning');
-      } else {
-        showToast('No se pudo conectar con el servidor.', 'error');
-      }
-      throw fetchError;
-    }
-    clearTimeout(timeoutId);
+    const response = await fetch(`${API_BASE}${path}`, {
+      ...requestOptions,
+      headers,
+      credentials: 'include'
+    });
 
     if (response.status === 401 && auth && retry !== false) {
       const refreshed = await refreshToken();
@@ -98,12 +55,8 @@
       } catch (error) {
         // noop
       }
-      if (response.status >= 500) {
-        showToast('Error del servidor. Intenta de nuevo más tarde.', 'error');
-      }
       var err = new Error(message);
       err.issues = issues;
-      err.status = response.status;
       throw err;
     }
 
@@ -173,6 +126,12 @@
       setAccessToken(result.accessToken || '');
       return result;
     },
+    async forgotPassword(payload) {
+      return request('/api/auth/forgot-password', { method: 'POST', body: JSON.stringify(payload) }, false, false);
+    },
+    async resetPassword(payload) {
+      return request('/api/auth/reset-password', { method: 'POST', body: JSON.stringify(payload) }, false, false);
+    },
     async logout() {
       await request('/api/auth/logout', { method: 'POST' }, false, false);
       setAccessToken('');
@@ -182,6 +141,12 @@
     },
     async getProfile() {
       return request('/api/auth/profile', { method: 'GET' }, true, true);
+    },
+    async getMyAvatar() {
+      return request('/api/auth/me/avatar', { method: 'GET' }, true, true);
+    },
+    async uploadAvatar(image) {
+      return request('/api/auth/me/avatar', { method: 'PUT', body: JSON.stringify({ image: image }) }, true, true);
     },
     async updateProfile(payload) {
       return request('/api/auth/profile', {
@@ -272,6 +237,8 @@
     async adminHirings() { return request('/api/admin/hirings', { method: 'GET' }, true, true); },
     async adminPayments() { return request('/api/admin/payments', { method: 'GET' }, true, true); },
     async adminReviews() { return request('/api/admin/reviews', { method: 'GET' }, true, true); },
+    async sendSupport(payload) { return request('/api/support', { method: 'POST', body: JSON.stringify(payload) }, true, true); },
+    async adminSupport() { return request('/api/admin/support', { method: 'GET' }, true, true); },
     async adminWorkers() { return request('/api/admin/workers', { method: 'GET' }, true, true); },
     // Services
     async listMyServices() { return request('/api/workers/me/services', { method: 'GET' }, true, true); },
@@ -280,6 +247,38 @@
     async getWorkerServices(workerId) { return request('/api/workers/' + workerId + '/services', { method: 'GET' }, false, false); },
     // Insurance
     async requestInsurance(payload) { return request('/api/auth/insurance', { method: 'POST', body: JSON.stringify(payload) }, true, true); },
-    async getInsurance() { return request('/api/auth/insurance', { method: 'GET' }, true, true); }
+    async getInsurance() { return request('/api/auth/insurance', { method: 'GET' }, true, true); },
+    // Subscriptions
+    async getSubscriptionTiers() { return request('/api/workers/subscriptions/tiers', { method: 'GET' }, false, false); },
+    async getRecommendedWorkers(city) { return request('/api/workers/subscriptions/recommended?city=' + encodeURIComponent(city || ''), { method: 'GET' }, false, false); },
+    async getMySubscription() { return request('/api/workers/me/subscription', { method: 'GET' }, true, true); },
+    async subscribe(tier) { return request('/api/workers/me/subscription', { method: 'POST', body: JSON.stringify({ tier }) }, true, true); },
+    async cancelSubscription() { return request('/api/workers/me/subscription', { method: 'DELETE' }, true, true); },
+    // Client Needs
+    async listClientNeeds(params) {
+      var sp = new URLSearchParams();
+      if (params && params.search) sp.set('search', params.search);
+      if (params && params.category) sp.set('category', params.category);
+      var q = sp.toString();
+      return request('/api/client-needs' + (q ? '?' + q : ''), { method: 'GET' }, false, false);
+    },
+    async listMyClientNeeds() { return request('/api/client-needs/me', { method: 'GET' }, true, true); },
+    async createClientNeed(payload) { return request('/api/client-needs/me', { method: 'POST', body: JSON.stringify(payload) }, true, true); },
+    async deleteClientNeed(id) { return request('/api/client-needs/me/' + id, { method: 'DELETE' }, true, true); },
+    // Client Subscriptions
+    async getClientSubscriptionTiers() { return request('/api/client-needs/subscriptions/tiers', { method: 'GET' }, false, false); },
+    async getMyClientSubscription() { return request('/api/client-needs/me/subscription', { method: 'GET' }, true, true); },
+    async clientSubscribe(tier) { return request('/api/client-needs/me/subscription', { method: 'POST', body: JSON.stringify({ tier }) }, true, true); },
+    async cancelClientSubscription() { return request('/api/client-needs/me/subscription', { method: 'DELETE' }, true, true); },
+    // Need Responses
+    async listNeedResponses(needId) { return request('/api/client-needs/' + needId + '/responses', { method: 'GET' }, false, false); },
+    async respondToNeed(needId, message) { return request('/api/client-needs/' + needId + '/responses', { method: 'POST', body: JSON.stringify({ message }) }, true, true); },
+    // Worker Analytics
+    async getMyAnalytics() { return request('/api/workers/me/analytics', { method: 'GET' }, true, true); },
+    async trackWorkerView(id) { return request('/api/workers/' + id + '/track-view', { method: 'POST' }, false, false); },
+    async trackWorkerContact(id) { return request('/api/workers/' + id + '/track-contact', { method: 'POST' }, false, false); },
+    // Identity Validation
+    async submitIdentity(payload) { return request('/api/auth/identity', { method: 'POST', body: JSON.stringify(payload) }, true, true); },
+    async getIdentity() { return request('/api/auth/identity', { method: 'GET' }, true, true); }
   };
 })();

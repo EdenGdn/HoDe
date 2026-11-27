@@ -1,53 +1,57 @@
-/* Estilos para el header */
+/* Encabezado: móvil primero */
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
   z-index: 1000;
-  padding: var(--spacing-md) 0;
-  transition: all var(--transition-normal);
-}
-
-.header.scrolled {
-  box-shadow: var(--shadow-sm);
+  height: var(--header-h);
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: saturate(1.2) blur(8px);
 }
 
 .header__container {
+  height: 100%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
 }
 
 .header__logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
 }
+.header__logo svg { width: 28px; height: 28px; }
 
-.header__nav {
-  display: flex;
-  gap: var(--spacing-lg);
-}
+.header__nav { display: none; gap: var(--spacing-lg); margin-left: auto; margin-right: var(--spacing-lg); }
 
 .header__link {
-  color: var(--text-color);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
   font-weight: 500;
+  text-decoration: none;
+  padding: 0.5rem 0;
   transition: color var(--transition-fast);
 }
+.header__link:hover { color: var(--text); }
 
-.header__link:hover {
-  color: var(--primary-color);
+.header__actions { display: flex; align-items: center; gap: var(--spacing-sm); }
+.header .header__offer { display: none; }
+.header__cta { display: inline-flex; }
+
+@media (min-width: 820px) {
+  .header__nav { display: flex; }
+  .header .header__offer { display: inline-flex; }
 }
 
-.header__cta {
-  display: none;
-}
+main { padding-top: 0; }
 
-@media (min-width: 768px) {
-  .header__cta {
-    display: block;
-  }
-}
+.header .header__account { display: none; }
+body.is-authenticated .header .header__account { display: inline-flex; }
+body.is-authenticated .header .header__cta, body.is-authenticated .header .header__offer { display: none; }

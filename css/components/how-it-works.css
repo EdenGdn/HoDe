@@ -1,64 +1,11 @@
-/* Estilos para la sección ¿Cómo funciona? */
-.how-it-works {
-  background: linear-gradient(180deg, oklch(91% 0.05 238), oklch(93% 0.04 246));
-}
-
-.how-it-works__title {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-xl);
-  text-align: center;
-}
-
-.how-it-works__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--spacing-xl);
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.step {
-  text-align: center;
-  padding: var(--spacing-lg);
-  background: oklch(98.8% 0.008 245);
-  border-radius: var(--border-radius-lg);
-  border: 1px solid oklch(84% 0.03 242 / 0.45);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.step:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-}
-
-@keyframes icon-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
+.how-it-works { background: var(--surface); border-bottom: 1px solid var(--border); }
+.how-it-works__title, .differentiators__title { font-size: var(--text-2xl); letter-spacing: -0.02em; font-weight: 700; margin-bottom: var(--spacing-xl); }
+.how-it-works__grid { display: grid; gap: var(--spacing-lg); }
+.step { display: grid; grid-template-columns: auto 1fr; column-gap: var(--spacing-md); align-items: start; }
 .step__icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto var(--spacing-md);
-  background: var(--primary-color);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
-  animation: icon-float 3s ease-in-out infinite;
+  grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--brand-50); color: var(--brand-600); border: 1px solid var(--brand-200); font-weight: 700; font-size: var(--text-sm);
 }
-
-.step__title {
-  font-size: 1.25rem;
-  margin-bottom: var(--spacing-sm);
-  font-weight: 600;
-}
-
-.step__description {
-  color: oklch(38% 0.03 245);
-  line-height: 1.5;
-}
+.step__title { font-size: var(--text-lg); font-weight: 700; }
+.step__description { color: var(--text-muted); margin-top: 0.25rem; max-width: 34ch; }
+@media (min-width: 768px) { .how-it-works__grid { grid-template-columns: repeat(3, 1fr); gap: var(--spacing-xl); } }

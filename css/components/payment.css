@@ -11,18 +11,16 @@
 .payment-modal.is-open {
   display: flex;
 }
-
 .payment-modal__overlay {
   position: absolute;
   inset: 0;
-  background: oklch(0% 0 0 / 0.45);
+  background: oklch(0% 0.000 260 / 0.45);
   cursor: pointer;
 }
-
 .payment-modal__panel {
   position: relative;
   z-index: 1;
-  background: oklch(98% 0.01 240);
+  background: var(--surface);
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-xl);
   max-width: 480px;
@@ -32,12 +30,10 @@
   overflow-y: auto;
   animation: payModalIn 0.35s ease forwards;
 }
-
 @keyframes payModalIn {
   from { opacity: 0; transform: translateY(24px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 .payment-modal__close {
   position: absolute;
   top: var(--spacing-sm);
@@ -50,23 +46,20 @@
   line-height: 1;
 }
 .payment-modal__close:hover { color: var(--text-color); }
-
 .payment-modal__title {
   font-size: 1.3rem;
   font-weight: 700;
   margin: 0 0 var(--spacing-md);
   color: var(--text-color);
 }
-
 .payment-modal__summary {
-  background: oklch(95% 0.03 240);
+  background: var(--surface-muted);
   border-radius: var(--border-radius);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-md);
   font-size: 0.9rem;
   color: var(--text-color);
 }
-
 .payment-modal__form label {
   display: block;
   font-weight: 600;
@@ -74,28 +67,25 @@
   margin-bottom: 6px;
   color: var(--text-color);
 }
-
 .payment-modal__label {
   margin-top: var(--spacing-md);
   font-weight: 600;
   font-size: 0.88rem;
   color: var(--text-color);
 }
-
 .payment-modal__input {
   width: 100%;
   padding: var(--spacing-sm) var(--spacing-md);
-  border: 2px solid oklch(85% 0.04 240);
+  border: 2px solid var(--border);
   border-radius: var(--border-radius);
   font-size: 1rem;
   transition: border-color var(--transition-fast);
   outline: none;
-  background: #fff;
+  background: var(--surface);
 }
 .payment-modal__input:focus {
   border-color: var(--primary-color);
 }
-
 /* Payment methods radio cards */
 .payment-methods {
   display: flex;
@@ -103,7 +93,6 @@
   gap: 8px;
   margin: var(--spacing-sm) 0 var(--spacing-md);
 }
-
 .payment-method {
   display: flex;
   cursor: pointer;
@@ -114,16 +103,15 @@
   width: 0;
   height: 0;
 }
-
 .payment-method__card {
   flex: 1;
   display: flex;
   flex-direction: column;
   padding: var(--spacing-sm) var(--spacing-md);
-  border: 2px solid oklch(88% 0.04 240);
+  border: 2px solid var(--border);
   border-radius: var(--border-radius);
   transition: all var(--transition-fast);
-  background: oklch(98% 0.01 240);
+  background: var(--surface);
 }
 .payment-method__card strong {
   font-size: 0.95rem;
@@ -133,38 +121,67 @@
   font-size: 0.78rem;
   color: var(--text-light);
 }
-
 .payment-method input[type="radio"]:checked + .payment-method__card {
   border-color: var(--primary-color);
-  background: oklch(95% 0.06 240);
-  box-shadow: 0 0 0 3px oklch(60% 0.2 240 / 0.15);
+  background: var(--surface-muted);
+  box-shadow: 0 0 0 3px oklch(60% 0.139 262 / 0.15);
 }
-
 .payment-method:hover .payment-method__card {
-  border-color: oklch(72% 0.12 240);
+  border-color: oklch(72% 0.098 262);
 }
-
+/* Card fields */
+.payment-modal__card-fields {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--surface);
+}
+.payment-modal__card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+}
+.payment-modal__security {
+  text-align: center;
+  font-size: 0.78rem;
+  color: oklch(55% 0.080 145);
+  margin-top: var(--spacing-sm);
+}
+.payment-modal__status--success {
+  color: oklch(50% 0.144 145);
+  font-weight: 600;
+}
+.payment-modal__status--error {
+  color: oklch(55% 0.176 25);
+  font-weight: 600;
+}
+/* ── Dark mode ── */
+[data-theme="dark"] .payment-modal__card-fields {
+  background: oklch(20% 0.006 260);
+  border-color: oklch(30% 0.012 260);
+}
 .payment-modal__submit {
   width: 100%;
   margin-top: var(--spacing-sm);
 }
-
 .payment-modal__status {
   margin-top: var(--spacing-sm);
   font-size: 0.88rem;
   text-align: center;
   min-height: 1.5em;
 }
-.payment-modal__status--success { color: oklch(50% 0.2 150); }
-.payment-modal__status--error { color: oklch(55% 0.22 25); }
-
+.payment-modal__status--success { color: oklch(50% 0.160 150); }
+.payment-modal__status--error { color: oklch(55% 0.176 25); }
 /* ── Dark mode ── */
-[data-theme="dark"] .payment-modal__overlay { background: oklch(0% 0 0 / 0.65); }
-[data-theme="dark"] .payment-modal__panel { background: oklch(20% 0.02 240); }
-[data-theme="dark"] .payment-modal__title { color: oklch(92% 0.02 240); }
-[data-theme="dark"] .payment-modal__summary { background: oklch(25% 0.03 240); color: oklch(85% 0.02 240); }
-[data-theme="dark"] .payment-modal__input { background: oklch(22% 0.02 240); border-color: oklch(38% 0.04 240); color: oklch(90% 0.02 240); }
-[data-theme="dark"] .payment-method__card { border-color: oklch(35% 0.04 240); background: oklch(22% 0.02 240); }
-[data-theme="dark"] .payment-method__card strong { color: oklch(90% 0.02 240); }
-[data-theme="dark"] .payment-method__card small { color: oklch(65% 0.04 240); }
-[data-theme="dark"] .payment-method input[type="radio"]:checked + .payment-method__card { background: oklch(28% 0.05 240); }
+[data-theme="dark"] .payment-modal__overlay { background: oklch(0% 0.000 260 / 0.65); }
+[data-theme="dark"] .payment-modal__panel { background: oklch(20% 0.006 260); }
+[data-theme="dark"] .payment-modal__title { color: oklch(92% 0.006 260); }
+[data-theme="dark"] .payment-modal__summary { background: oklch(25% 0.009 260); color: oklch(85% 0.006 260); }
+[data-theme="dark"] .payment-modal__input { background: oklch(22% 0.006 260); border-color: oklch(38% 0.012 260); color: oklch(90% 0.006 260); }
+[data-theme="dark"] .payment-method__card { border-color: oklch(35% 0.012 260); background: oklch(22% 0.006 260); }
+[data-theme="dark"] .payment-method__card strong { color: oklch(90% 0.006 260); }
+[data-theme="dark"] .payment-method__card small { color: oklch(65% 0.012 260); }
+[data-theme="dark"] .payment-method input[type="radio"]:checked + .payment-method__card { background: oklch(28% 0.015 260); }

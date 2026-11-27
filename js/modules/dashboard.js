@@ -20,7 +20,7 @@ function initDashboard() {
   function showDashboard(session) {
     if (!session) return;
     if (userName) userName.textContent = session.name || 'Usuario';
-    if (dashRole) dashRole.textContent = session.role === 'pro' ? 'Profesional' : 'Cliente';
+    if (dashRole) dashRole.textContent = session.role === 'pro' ? 'Profesional' : session.role === 'admin' ? 'Administrador' : 'Cliente';
     if (dashEmail) dashEmail.textContent = session.email || '';
     if (dashCity) dashCity.textContent = session.city || 'Sin definir';
     dashboard.classList.remove('dashboard--hidden');
@@ -64,14 +64,16 @@ function initDashboard() {
         '</div>' +
         '<p class="dashboard__service-desc">' + escapeHtml(svc.description) + '</p>' +
         '<div class="dashboard__service-footer">' +
-          '<span class="dashboard__service-price">$' + Number(svc.price).toFixed(2) + '</span>' +
+          '<span class=\"dashboard__service-price\">$' + Number(svc.price).toLocaleString('es-MX') + ' MXN</span>' +
           '<button type="button" class="btn btn-secondary dashboard__service-delete" data-delete-svc="' + svc.id + '">Eliminar</button>' +
         '</div>' +
       '</div>';
     }).join('');
 
     if (serviceFormWrap) {
-      serviceFormWrap.style.display = services.length >= 3 ? 'none' : '';
+      var maxSlots = 3;
+      if (window.HodeSubscriptions && window.HodeSubscriptions.getCurrentTier()) maxSlots = 10;
+      serviceFormWrap.style.display = services.length >= maxSlots ? 'none' : '';
     }
   }
 
@@ -140,7 +142,7 @@ function initDashboard() {
       return '<button type="button" class="dashboard__nearby-card" data-worker-id="' + w.id + '">' +
         '<div class="dashboard__nearby-avatar">' + w.name.charAt(0) + '</div>' +
         '<div class="dashboard__nearby-info">' +
-        '<strong>' + w.name + (isLocal ? ' 📍' : '') + '</strong>' +
+        '<strong>' + w.name + (isLocal ? ' ' : '') + '</strong>' +
         '<small>' + w.specialty + ' · ' + w.city + '</small>' +
         '</div></button>';
     }).join('');
@@ -177,6 +179,12 @@ function initDashboard() {
       }
     } else if (act === 'admin') {
       window.dispatchEvent(new CustomEvent('hode:showAdmin'));
+    } else if (act === 'subscriptions') {
+      var subPanel = document.getElementById('subscription-panel');
+      if (subPanel) {
+        var headerH3 = document.querySelector('.header') ? document.querySelector('.header').offsetHeight : 0;
+        window.scrollTo({ top: subPanel.offsetTop - headerH3 - 20, behavior: 'smooth' });
+      }
     } else if (act === 'search') {
       var proSection = document.getElementById('professionals');
       if (proSection) {

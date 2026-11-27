@@ -8,7 +8,8 @@ router.use(requireAuth);
 router.get('/', (req, res) => res.json(listNotifications(req.user.sub)));
 
 router.patch('/:id/read', (req, res) => {
-  const n = markNotificationRead(Number(req.params.id));
+  /* Solo el dueño puede marcar su notificación (antes cualquiera podía marcar la de otros). */
+  const n = markNotificationRead(Number(req.params.id), req.user.sub);
   return n ? res.json(n) : res.status(404).json({ message: 'Notificación no encontrada' });
 });
 

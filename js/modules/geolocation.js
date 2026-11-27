@@ -60,8 +60,8 @@ function initGeolocation() {
   function updateUI(loc) {
     if (!loc) return;
     var label = loc.city ? (loc.city + (loc.country ? ', ' + loc.country : '')) : 'Ubicación detectada';
-    if (dashLocText) dashLocText.textContent = '📍 ' + label;
-    if (dashGeoBtn) dashGeoBtn.textContent = '✓ Ubicación activa';
+    if (dashLocText) dashLocText.textContent = '' + label;
+    if (dashGeoBtn) dashGeoBtn.textContent = 'Ubicación activa';
     if (banner) banner.classList.add('is-hidden');
 
     window.dispatchEvent(new CustomEvent('hode:locationReady', { detail: loc }));
@@ -78,7 +78,7 @@ function initGeolocation() {
       }
       if (err) {
         if (dashLocText) dashLocText.textContent = err;
-        if (dashGeoBtn) dashGeoBtn.textContent = '📍 Reintentar';
+        if (dashGeoBtn) dashGeoBtn.textContent = 'Reintentar';
         return;
       }
       updateUI(loc);

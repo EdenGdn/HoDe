@@ -13,7 +13,7 @@ function initAdminPanel() {
   function isAdmin() {
     var session = null;
     try { session = JSON.parse(localStorage.getItem('hode_session') || 'null'); } catch (e) { /* noop */ }
-    return session && session.id === 1;
+    return Boolean(session && session.role === 'admin');
   }
 
   function show() {
@@ -45,6 +45,7 @@ function initAdminPanel() {
     hirings: { fetch: function() { return window.HodeApi.adminHirings(); }, cols: ['ID', 'Usuario', 'Profesional', 'Monto', 'Estado', 'Fecha'], keys: ['id', 'userId', 'workerId', 'amount', 'status', 'createdAt'] },
     payments: { fetch: function() { return window.HodeApi.adminPayments(); }, cols: ['ID', 'Contratación', 'Método', 'Monto', 'Estado', 'Fecha'], keys: ['id', 'hiringId', 'method', 'amount', 'status', 'createdAt'] },
     reviews: { fetch: function() { return window.HodeApi.adminReviews(); }, cols: ['ID', 'Usuario', 'Rating', 'Texto', 'Fecha'], keys: ['id', 'userName', 'rating', 'text', 'createdAt'] },
+    support: { fetch: function() { return window.HodeApi.adminSupport(); }, cols: ['Folio', 'Usuario', 'Correo', 'Asunto', 'Mensaje', 'Estado', 'Fecha'], keys: ['id', 'name', 'email', 'subject', 'message', 'status', 'createdAt'] },
     workers: { fetch: function() { return window.HodeApi.adminWorkers(); }, cols: ['ID', 'Nombre', 'Especialidad', 'Ciudad', 'Rating', 'Verificado'], keys: ['id', 'name', 'specialty', 'city', 'rating', 'verified'] }
   };
 
@@ -55,7 +56,7 @@ function initAdminPanel() {
       var cls = val === 'completed' ? 'success' : val === 'pending' ? 'warn' : val === 'active' ? 'info' : 'danger';
       return '<span class="admin-badge admin-badge--' + cls + '">' + escapeHtml(val) + '</span>';
     }
-    if (key === 'verified') return val ? '✅' : '❌';
+    if (key === 'verified') return val ? 'Sí' : 'No';
     return escapeHtml(String(val != null ? val : ''));
   }
 

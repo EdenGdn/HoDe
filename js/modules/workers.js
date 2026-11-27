@@ -1,136 +1,6 @@
+  var esc = window.HodeUtil.esc;
 // Módulo de trabajadores: render, búsqueda, filtros y perfil
 function initWorkers() {
-  const fallbackWorkers = [
-    {
-      id: 1,
-      name: 'María González',
-      specialty: 'Desarrolladora Web',
-      rating: 4.9,
-      reviewsCount: 127,
-      city: 'Bogotá',
-      lat: 4.711,
-      lng: -74.0721,
-      hourly: '$28/h',
-      response: 'Horario flexible · Responde en 15 min',
-      tags: ['Web', 'E-commerce', 'SEO'],
-      about: 'Desarrollo sitios y tiendas online con foco en rendimiento y conversiones. Trabajo con entregas claras y comunicación constante.',
-      reviews: [
-        { author: 'Daniela P.', text: 'Cumplió tiempos y mejoró la velocidad de mi sitio. Muy profesional.' },
-        { author: 'Andrés M.', text: 'Excelente comunicación y propuesta técnica muy clara.' }
-      ],
-      welcome: [
-        'Hola, María por aquí 👋',
-        'Cuéntame qué tipo de web necesitas y te comparto un plan rápido.'
-      ]
-    },
-    {
-      id: 2,
-      name: 'Carlos Rodríguez',
-      specialty: 'Electricista',
-      rating: 4.8,
-      reviewsCount: 89,
-      city: 'Medellín',
-      lat: 6.2442,
-      lng: -75.5812,
-      hourly: '$18/h',
-      response: 'Horario flexible · Responde en 10 min',
-      tags: ['Hogar', 'Comercial', 'Urgencias'],
-      about: 'Especialista en instalaciones residenciales y comerciales. Priorizo seguridad y diagnóstico preciso en cada visita.',
-      reviews: [
-        { author: 'Laura M.', text: 'Solucionó una falla compleja el mismo día. Muy recomendado.' },
-        { author: 'Jhon C.', text: 'Ordenado, puntual y transparente con costos.' }
-      ],
-      welcome: [
-        '¡Hola! Soy Carlos ⚡',
-        'Si me compartes fotos del problema, te doy una orientación inicial.'
-      ]
-    },
-    {
-      id: 3,
-      name: 'Ana López',
-      specialty: 'Diseñadora Gráfica',
-      rating: 4.9,
-      reviewsCount: 156,
-      city: 'Cali',
-      lat: 3.4516,
-      lng: -76.532,
-      hourly: '$22/h',
-      response: 'Horario flexible · Responde en 25 min',
-      tags: ['Branding', 'Social Media', 'UI'],
-      about: 'Diseño identidad visual y piezas de alto impacto para marcas que quieren verse profesionales y consistentes.',
-      reviews: [
-        { author: 'Valeria S.', text: 'El rediseño de marca subió nuestro engagement en redes.' },
-        { author: 'Pedro R.', text: 'Creativa y con excelente criterio para comunicar.' }
-      ],
-      welcome: [
-        'Hola, soy Ana 🎨',
-        'Te puedo ayudar con una propuesta visual alineada a tu marca.'
-      ]
-    },
-    {
-      id: 4,
-      name: 'Santiago Herrera',
-      specialty: 'Plomero',
-      rating: 4.7,
-      reviewsCount: 74,
-      city: 'Bogotá',
-      lat: 4.628,
-      lng: -74.065,
-      hourly: '$16/h',
-      response: 'Horario Un poco flexible · Responde en 35 min',
-      tags: ['Hogar', 'Urgencias', 'Mantenimiento'],
-      about: 'Atiendo fugas, instalaciones y mantenimiento preventivo. Trabajo limpio, rápido y con garantía.',
-      reviews: [
-        { author: 'Nicolás V.', text: 'Llegó rápido y dejó todo funcionando perfecto.' }
-      ],
-      welcome: [
-        'Hola, Santiago aquí 🔧',
-        '¿Es una urgencia o mantenimiento programado?' 
-      ]
-    },
-    {
-      id: 5,
-      name: 'Paula Ríos',
-      specialty: 'Marketing Digital',
-      rating: 4.8,
-      reviewsCount: 101,
-      city: 'Barranquilla',
-      lat: 10.9685,
-      lng: -74.7813,
-      hourly: '$26/h',
-      response: 'Horario flexible · Responde en 20 min',
-      tags: ['Ads', 'SEO', 'Contenido'],
-      about: 'Creo estrategias para captar clientes con campañas medibles y optimización continua.',
-      reviews: [
-        { author: 'Miguel T.', text: 'Duplicamos leads en 6 semanas con su estrategia.' }
-      ],
-      welcome: [
-        '¡Hola! Soy Paula 📈',
-        'Si tienes objetivo de ventas, lo aterrizamos en un plan de campaña.'
-      ]
-    },
-    {
-      id: 6,
-      name: 'Diego Cárdenas',
-      specialty: 'Técnico de Aire Acondicionado',
-      rating: 4.8,
-      reviewsCount: 63,
-      city: 'Medellín',
-      lat: 6.251,
-      lng: -75.563,
-      hourly: '$20/h',
-      response: 'Horario Estricto · Responde en 1-2 hrs',
-      tags: ['Mantenimiento', 'Comercial', 'Instalación'],
-      about: 'Instalación y mantenimiento de equipos residenciales y comerciales con protocolos de calidad.',
-      reviews: [
-        { author: 'Empresa Nova', text: 'Mantenimiento eficiente para nuestras oficinas.' }
-      ],
-      welcome: [
-        'Hola, soy Diego ❄️',
-        'Te ayudo a revisar capacidad, instalación o mantenimiento del equipo.'
-      ]
-    }
-  ];
 
   const searchInput = document.getElementById('worker-search');
   const filtersContainer = document.getElementById('worker-filters');
@@ -142,52 +12,35 @@ function initWorkers() {
     return;
   }
 
-  // Si el grid ya fue renderizado por geolocation-workers (tiene hijos), no sobrescribir
-  if (grid.children.length > 0 && grid.querySelector('.professional-card')) {
-    console.log('✓ Profesionales ya cargados dinámicamente. Workers.js en modo compatibilidad.');
-    return;
-  }
-
-  let workers = fallbackWorkers.slice();
+  let workers = [];
+  let loadState = 'loading'; /* loading | ready | error */
   let query = '';
   let activeTag = 'Todos';
   let allTags = ['Todos'].concat([...new Set(workers.flatMap(worker => worker.tags))]);
 
   function enrichWorker(worker) {
-    const fallback = fallbackWorkers.find(item => item.id === worker.id);
-    if (fallback) {
-      return {
-        ...fallback,
-        ...worker,
-        tags: worker.tags && worker.tags.length ? worker.tags : fallback.tags,
-        reviews: fallback.reviews,
-        welcome: fallback.welcome
-      };
-    }
-
-    var avatar = '';
-    try {
-      var session = JSON.parse(localStorage.getItem('hode_session') || 'null');
-      if (session && session.role === 'pro' && session.id === worker.userId) {
-        avatar = localStorage.getItem('hode_profile_avatar') || '';
-      }
-    } catch (e) { /* noop */ }
+    /* La foto se sirve desde el backend; la versión en la URL permite caché larga. */
+    var avatar = worker.avatarVersion
+      ? (window.HodeApiBase || '') + '/api/workers/' + worker.id + '/avatar?v=' + worker.avatarVersion
+      : '';
 
     return {
       id: worker.id,
       name: worker.name,
       specialty: worker.specialty,
-      rating: worker.rating || 5.0,
+      rating: 0, /* HoDe aún no tiene reseñas por profesional: no se muestra calificación inventada */
       reviewsCount: 0,
       city: worker.city,
-      hourly: '$20/h',
-      response: 'Responde en 30 min',
+      hourly: 'Precio a convenir',
+      response: '',
       tags: worker.tags || [],
-      about: worker.bio || 'Profesional verificado en HoDe.',
+      about: worker.bio || 'Este profesional aún no agregó una descripción.',
       reviews: [],
-      welcome: ['Hola, cuéntame qué servicio necesitas.'],
       avatar: worker.avatar || avatar,
-      userId: worker.userId || null
+      userId: worker.userId || null,
+      verified: Boolean(worker.verified),
+      experience: worker.experience || null,
+      subscription: worker.subscription || null
     };
   }
 
@@ -211,8 +64,8 @@ function initWorkers() {
       <button
         type="button"
         class="professionals__filter ${activeTag === tag ? 'is-active' : ''}"
-        data-tag="${tag}"
-      >${tag}</button>
+        data-tag="${esc(tag)}"
+      >${esc(tag)}</button>
     `).join('');
   }
 
@@ -233,38 +86,93 @@ function initWorkers() {
 
   function getAvatarHtml(worker) {
     if (worker.avatar) {
-      return '<img class="professional-card__photo" src="' + worker.avatar + '" alt="' + worker.name + '">';
+      /* Solo imágenes embebidas o rutas propias; el nombre se escapa para el atributo alt. */
+      if (/^(https?:\/\/[^/\s]+)?\/api\/workers\/\d+\/avatar\?v=\d+$/.test(worker.avatar)) {
+        return '<img class="professional-card__photo" src="' + esc(worker.avatar) + '" alt="' + esc(worker.name) + '" loading="lazy">';
+      }
     }
     return worker.name.charAt(0);
+  }
+
+  function getSealHtml(worker) {
+    if (!worker.subscription || !worker.subscription.tier) return '';
+    var seals = {
+      plus: { icon: '', label: 'HoDe Plus', css: 'plus' },
+      pro: { icon: '', label: 'HoDe Pro', css: 'pro' },
+      master: { icon: '', label: 'HoDe Master', css: 'master' }
+    };
+    var s = seals[worker.subscription.tier];
+    if (!s) return '';
+    return ' <span class="worker-seal worker-seal--' + s.css + '">' + s.icon + ' ' + s.label + '</span>';
+  }
+
+  function getMasterPhotoClass(worker) {
+    if (worker.subscription && worker.subscription.tier === 'master') return ' professional-card--master-photos';
+    return '';
   }
 
   function renderGrid() {
     const filtered = workers.filter(workerMatches);
 
-    if (!filtered.length) {
+    if (loadState === 'loading') {
+      grid.innerHTML = '<div class="professionals__empty" role="status"><p>Cargando profesionales…</p></div>';
+      return;
+    }
+
+    if (loadState === 'error') {
       grid.innerHTML = `
-        <div class="professionals__empty">
-          <h3>No encontramos resultados con esos filtros</h3>
-          <p>Prueba con otra especialidad o elimina un filtro.</p>
+        <div class="professionals__empty" role="alert">
+          <h3>No pudimos cargar los profesionales</h3>
+          <p>Revisa tu conexión e inténtalo de nuevo.</p>
+          <button type="button" class="btn btn-secondary" data-action="retry-load">Reintentar</button>
         </div>
       `;
       return;
     }
 
-    grid.innerHTML = filtered.map(worker => `
-      <article class="professional-card">
+    if (!workers.length) {
+      grid.innerHTML = `
+        <div class="professionals__empty">
+          <h3>Todavía no hay profesionales registrados</h3>
+          <p>Sé de los primeros en ofrecer tus servicios en HoDe.</p>
+          <button type="button" class="btn btn-primary" data-open-auth="pro">Ofrecer mis servicios</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="professionals__empty">
+          <h3>No encontramos resultados con esos filtros</h3>
+          <p>Prueba con otra especialidad o quita un filtro.</p>
+        </div>
+      `;
+      return;
+    }
+
+    // Sort: subscribed workers first, by tier priority
+    const tierOrder = { master: 0, pro: 1, plus: 2 };
+    const sorted = filtered.slice().sort(function(a, b) {
+      var aT = a.subscription && a.subscription.tier ? tierOrder[a.subscription.tier] : 9;
+      var bT = b.subscription && b.subscription.tier ? tierOrder[b.subscription.tier] : 9;
+      if (aT !== bT) return aT - bT;
+      return 0;
+    });
+
+    grid.innerHTML = sorted.map(worker => `
+      <article class="professional-card${getMasterPhotoClass(worker)}">
         <div class="professional-card__image${worker.avatar ? ' professional-card__image--has-photo' : ''}">${getAvatarHtml(worker)}</div>
         <div class="professional-card__content">
-          <h3 class="professional-card__name">${worker.name}</h3>
-          <p class="professional-card__specialty">${worker.specialty} · ${worker.city}</p>
+          <h3 class="professional-card__name">${esc(worker.name)}${getSealHtml(worker)}</h3>
+          <p class="professional-card__specialty">${esc(worker.specialty)} · ${esc(worker.city)}</p>
           <div class="professional-card__tags">
-            ${worker.tags.map(tag => `<span class="professional-card__tag">${tag}</span>`).join('')}
+            ${worker.tags.map(tag => `<span class="professional-card__tag">${esc(tag)}</span>`).join('')}
           </div>
           <div class="professional-card__rating">
-            <span class="professional-card__stars">${starString(worker.rating)}</span>
-            <span class="professional-card__rating-text">${worker.rating} (${worker.reviewsCount} reseñas)</span>
+            <span class="professional-card__rating-text">${worker.reviewsCount > 0 ? starString(worker.rating) + ' ' + esc(worker.rating) + ' (' + esc(worker.reviewsCount) + ' reseñas)' : 'Aún sin reseñas'}</span>
           </div>
-          <p class="professional-card__specialty">${worker.hourly} · ${worker.response}</p>
+          <p class="professional-card__specialty">${esc(worker.hourly)}${worker.response ? ' · ' + esc(worker.response) : ''}</p>
           <div class="professional-card__actions">
             <button type="button" class="btn btn-primary professional-card__button" data-action="contact" data-worker-id="${worker.id}">Contactar</button>
             <button type="button" class="professional-card__profile" data-action="profile" data-worker-id="${worker.id}">Ver perfil</button>
@@ -277,17 +185,17 @@ function initWorkers() {
   function openModal(worker) {
     modalContent.innerHTML = `
       <div class="worker-profile__header">
-        <div class="worker-profile__avatar">${worker.name.charAt(0)}</div>
+        <div class="worker-profile__avatar">${esc(worker.name.charAt(0))}</div>
         <div class="worker-profile__meta">
-          <h3 id="worker-modal-title">${worker.name}</h3>
-          <p>${worker.specialty} · ${worker.city}</p>
-          <p>${worker.rating} (${worker.reviewsCount} reseñas) · ${worker.hourly}</p>
+          <h3 id="worker-modal-title">${esc(worker.name)}</h3>
+          <p>${esc(worker.specialty)} · ${esc(worker.city)}</p>
+          <p>${worker.reviewsCount > 0 ? esc(worker.rating) + ' (' + esc(worker.reviewsCount) + ' reseñas) · ' : 'Aún sin reseñas · '}${esc(worker.hourly)}</p>
         </div>
       </div>
 
       <section class="worker-profile__about">
-        <h4>Sobre ${worker.name.split(' ')[0]}</h4>
-        <p>${worker.about}</p>
+        <h4>Sobre ${esc(worker.name.split(' ')[0])}</h4>
+        <p>${esc(worker.about)}</p>
       </section>
 
       <section>
@@ -295,8 +203,8 @@ function initWorkers() {
         <div class="worker-profile__reviews">
           ${worker.reviews.map(review => `
             <article class="worker-profile__review">
-              <strong>${review.author}</strong>
-              <p>${review.text}</p>
+              <strong>${esc(review.author)}</strong>
+              <p>${esc(review.text)}</p>
             </article>
           `).join('')}
         </div>
@@ -345,6 +253,13 @@ function initWorkers() {
   grid.addEventListener('click', function(event) {
     const button = event.target.closest('[data-action]');
     if (!button) {
+      return;
+    }
+
+    if (button.getAttribute('data-action') === 'retry-load') {
+      loadState = 'loading';
+      renderGrid();
+      loadWorkersFromApi();
       return;
     }
 
@@ -414,60 +329,29 @@ function initWorkers() {
 
   async function loadWorkersFromApi() {
     if (!window.HodeApi) {
-      console.warn('HodeApi no disponible, usando datos locales');
+      loadState = 'error';
+      renderGrid();
       return;
     }
 
-    // Mostrar estado de carga
-    grid.innerHTML = `
-      <div class="professionals__empty">
-        <p>⏳ Cargando profesionales disponibles...</p>
-      </div>
-    `;
-
     try {
       const response = await window.HodeApi.listWorkers({ search: '', tag: '' });
-      
-      if (!Array.isArray(response)) {
-        throw new Error('Formato de respuesta inválido');
-      }
-
-      if (!response.length) {
-        console.warn('No hay trabajadores en la API, usando fallback local');
-        return;
-      }
-
-      workers = response.map(enrichWorker);
+      workers = Array.isArray(response) ? response.map(enrichWorker) : [];
+      loadState = 'ready';
       recalculateTags();
       renderFilters();
       renderGrid();
       syncWorkerRegistry();
+      window.dispatchEvent(new CustomEvent('hode:workersLoaded', { detail: { count: workers.length } }));
     } catch (error) {
-      console.error('Error al cargar profesionales desde API:', error);
-      
-      // Mostrar mensaje de error
-      grid.innerHTML = `
-        <div class="professionals__empty">
-          <h3>⚠️ No pudimos cargar los profesionales en este momento</h3>
-          <p>Estamos mostrando una lista de ejemplo. Intenta recargar la página más tarde.</p>
-        </div>
-      `;
-
-      // Usar fallback: Mostrar trabajadores de ejemplo después de un pequeño delay
-      setTimeout(() => {
-        recalculateTags();
-        renderFilters();
-        renderGrid();
-        syncWorkerRegistry();
-      }, 800);
+      loadState = 'error';
+      renderGrid();
     }
   }
 
-  // Inicializar interfaz con fallback local
+  window.addEventListener('hode:avatarChanged', function () { loadWorkersFromApi(); });
   syncWorkerRegistry();
   renderFilters();
   renderGrid();
-  
-  // Intentar cargar desde la API
   loadWorkersFromApi();
 }

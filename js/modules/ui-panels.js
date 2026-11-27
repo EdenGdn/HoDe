@@ -53,20 +53,20 @@ function initUiPanels() {
 
   const detailByKey = {
     verification: {
-      title: 'Verificación completa',
-      text: 'Validamos identidad, antecedentes y experiencia profesional en varias etapas. Así reduces riesgos y eliges con datos confiables desde el primer contacto.'
+      title: 'Identidad verificable',
+      text: 'Los profesionales pueden enviar un documento de identidad desde su panel. El equipo de HoDe lo revisa y, si es correcto, el perfil muestra la insignia de verificado. La insignia no es obligatoria: confirma que el documento fue revisado, no garantiza la calidad del trabajo.'
     },
-    reputation: {
-      title: 'Sistema de reputación',
-      text: 'Cada servicio deja huella: reseñas verificadas, promedio histórico y consistencia por categoría. Te mostramos contexto real, no solo una calificación aislada.'
+    chat: {
+      title: 'Chat directo',
+      text: 'Antes de contratar puedes escribirle al profesional, explicarle lo que necesitas y resolver dudas. Las conversaciones quedan en tu bandeja de mensajes.'
     },
-    speed: {
-      title: 'Contratación inmediata',
-      text: 'Priorizamos disponibilidad activa y respuesta rápida para que recibas opciones en minutos. El flujo está optimizado para contactar sin fricción.'
+    price: {
+      title: 'Precio de referencia',
+      text: 'Cada profesional indica un precio estimado para sus servicios. Es solo una referencia: el monto final lo acuerdan ustedes en el chat antes de contratar.'
     },
-    security: {
-      title: 'Seguridad garantizada',
-      text: 'Mantenemos trazabilidad de conversaciones y acuerdos, con mecanismos de protección para ambas partes y una experiencia más segura en toda la contratación.'
+    nearby: {
+      title: 'Cerca de ti',
+      text: 'Si activas tu ubicación, HoDe ordena y muestra en el mapa a los profesionales más cercanos.'
     }
   };
 
@@ -114,14 +114,24 @@ function initUiPanels() {
     profileModal.setAttribute('aria-hidden', 'true');
   }
 
-  var AVATAR_STORAGE_KEY = 'hode_profile_avatar';
-
-  function getSavedAvatar() {
-    return localStorage.getItem(AVATAR_STORAGE_KEY) || '';
-  }
-
-  function saveAvatar(dataUrl) {
-    localStorage.setItem(AVATAR_STORAGE_KEY, dataUrl);
+  /* La foto vive en el servidor. Aquí solo se redimensiona (cuadrada, 256 px, JPEG) antes de subirla. */
+  function resizeImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var size = 256;
+        var side = Math.min(img.width, img.height);
+        var canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('No se pudo leer la imagen.')); };
+      img.src = url;
+    });
   }
 
   async function renderProfilePanel() {
@@ -132,7 +142,7 @@ function initUiPanels() {
     if (!session) {
       profileModalContent.innerHTML = `
         <div class="profile-unauth">
-          <div class="profile-unauth__icon">👤</div>
+          <div class="profile-unauth__icon"></div>
           <h4 class="profile-unauth__title">Regístrate para ver tu perfil</h4>
           <p class="profile-unauth__text">Inicia sesión o crea una cuenta para ver y personalizar tu información.</p>
           <button type="button" class="btn btn-primary" data-open-auth="login">Abrir acceso</button>
@@ -150,7 +160,11 @@ function initUiPanels() {
       profile = session;
     }
 
-    var avatarSrc = getSavedAvatar() || '';
+    var avatarSrc = '';
+    try {
+      var mine = await window.HodeApi.getMyAvatar();
+      avatarSrc = (mine && mine.dataUrl) || '';
+    } catch (error) { avatarSrc = ''; }
     var avatarDisplay = avatarSrc
       ? '<img class="profile-avatar__img" src="' + avatarSrc + '" alt="Foto de perfil">'
       : '<img class="profile-avatar__img" src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'40\' r=\'22\' fill=\'%23b0b8c8\'/%3E%3Cellipse cx=\'50\' cy=\'90\' rx=\'35\' ry=\'26\' fill=\'%23b0b8c8\'/%3E%3C/svg%3E" alt="Sin foto">';
@@ -165,8 +179,8 @@ function initUiPanels() {
       '<div class="profile-avatar">' +
         '<div class="profile-avatar__wrapper" title="Haz clic para cambiar tu foto de perfil">' +
           avatarDisplay +
-          '<div class="profile-avatar__overlay">📷</div>' +
-          '<span class="profile-avatar__badge">📷</span>' +
+          '<div class="profile-avatar__overlay"></div>' +
+          '<span class="profile-avatar__badge"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span>' +
           '<input type="file" class="profile-avatar__input" accept="image/*">' +
         '</div>' +
         '<span class="profile-avatar__name">' + escapedName + '</span>' +
@@ -205,8 +219,8 @@ function initUiPanels() {
         ${chats.map(function(chat) {
           return `
             <button type="button" class="messages-panel__item" data-thread-id="${chat.workerId}">
-              <strong>${chat.workerName || `Profesional #${chat.workerId}`}</strong>
-              <small>${chat.lastText || 'Conversación sin mensajes'}</small>
+              <strong>${window.HodeUtil.esc(chat.workerName || `Profesional #${chat.workerId}`)}</strong>
+              <small>${window.HodeUtil.esc(chat.lastText || 'Conversación sin mensajes')}</small>
             </button>
           `;
         }).join('')}
@@ -384,18 +398,17 @@ function initUiPanels() {
 
     var file = fileInput.files[0];
     if (!file.type.startsWith('image/')) return;
-    if (file.size > 2 * 1024 * 1024) return;
+    if (file.size > 8 * 1024 * 1024) { window.alert('La imagen es demasiado grande (máximo 8 MB).'); return; }
 
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      saveAvatar(e.target.result);
+    resizeImage(file).then(function (dataUrl) {
+      return window.HodeApi.uploadAvatar(dataUrl).then(function () { return dataUrl; });
+    }).then(function (dataUrl) {
       var imgEl = profileModalContent.querySelector('.profile-avatar__img');
-      if (imgEl) {
-        imgEl.src = e.target.result;
-        imgEl.alt = 'Foto de perfil';
-      }
-    };
-    reader.readAsDataURL(file);
+      if (imgEl) { imgEl.src = dataUrl; imgEl.alt = 'Foto de perfil'; }
+      window.dispatchEvent(new CustomEvent('hode:avatarChanged'));
+    }).catch(function (error) {
+      window.alert(error && error.message ? error.message : 'No se pudo guardar la foto.');
+    });
   });
 
   profileModalContent.addEventListener('submit', async function(event) {
@@ -504,12 +517,24 @@ function initUiPanels() {
   if (supportForm) {
     supportForm.addEventListener('submit', function(e) {
       e.preventDefault();
-      if (supportStatus) {
-        supportStatus.textContent = '✅ Mensaje enviado correctamente. Te responderemos pronto.';
-        supportStatus.className = 'support-form__status support-form__status--success';
+      function say(text, ok) {
+        if (!supportStatus) return;
+        supportStatus.textContent = text;
+        supportStatus.className = 'support-form__status' + (ok ? ' support-form__status--success' : ' support-form__status--error');
       }
-      supportForm.reset();
-      setTimeout(closeSupportModal, 2000);
+      if (!window.HodeAuth || !window.HodeAuth.isAuthenticated()) {
+        say('Inicia sesión para contactar a soporte.', false);
+        return;
+      }
+      var data = new FormData(supportForm);
+      say('Enviando…', true);
+      window.HodeApi.sendSupport({ subject: String(data.get('subject') || ''), message: String(data.get('message') || '') })
+        .then(function (res) {
+          say('Mensaje recibido (folio #' + res.id + '). Lo revisaremos y te escribiremos al correo de tu cuenta.', true);
+          supportForm.reset();
+          setTimeout(closeSupportModal, 2500);
+        })
+        .catch(function (err) { say(err && err.message ? err.message : 'No pudimos enviar tu mensaje. Inténtalo de nuevo.', false); });
     });
   }
 

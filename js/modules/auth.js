@@ -15,6 +15,8 @@ function initAuth() {
   const forgotSection = document.getElementById('forgot-password-section');
   const forgotBackBtn = document.getElementById('forgot-back-btn');
   const forgotForm = document.getElementById('forgot-password-form');
+  const resetForm = document.getElementById('reset-password-form');
+  let resetEmail = '';
   const verifyForm = document.getElementById('verify-email-form');
   const verifyEmailDisplay = document.getElementById('verify-email-display');
   const verifyHint = document.getElementById('verify-hint');
@@ -220,7 +222,7 @@ function initAuth() {
       navigator.geolocation.getCurrentPosition(
         function(pos) {
           btn.classList.remove('is-loading');
-          btn.textContent = '📍';
+          btn.textContent = '';
           reverseGeocode(pos.coords.latitude, pos.coords.longitude, function(city) {
             input.value = city;
             input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -228,7 +230,7 @@ function initAuth() {
         },
         function() {
           btn.classList.remove('is-loading');
-          btn.textContent = '📍';
+          btn.textContent = '';
           input.placeholder = 'No se pudo obtener ubicación';
         },
         { enableHighAccuracy: false, timeout: 8000 }
@@ -420,26 +422,10 @@ function initAuth() {
       var result = await window.HodeApi.login({ email: email, password: password });
       saveSession(result.user);
       setStatus('Bienvenido de nuevo, ' + result.user.name + '.');
-      if (window.Swal) {
-        Swal.fire({
-          icon: 'success',
-          title: '¡Bienvenido!',
-          text: 'Sesión iniciada como ' + result.user.name,
-          timer: 2000,
-          showConfirmButton: false
-        });
-      }
       completeAccess();
       return true;
     } catch (error) {
       var msg = error.message || '';
-      if (window.Swal) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error al iniciar sesión',
-          text: msg || 'Verifica tus credenciales e intenta de nuevo.'
-        });
-      }
       if (msg.toLowerCase().includes('correo') || msg.toLowerCase().includes('contraseña')) {
         showGeneralError(msg, error.issues, loginForm);
       } else {
@@ -455,15 +441,6 @@ function initAuth() {
       var result = await window.HodeApi.registerClient(payload);
       saveSession(result.user);
       setStatus('Cuenta creada. Verifica tu correo electrónico.');
-      if (window.Swal) {
-        Swal.fire({
-          icon: 'success',
-          title: '¡Cuenta creada!',
-          text: 'Revisa tu correo para verificar tu cuenta.',
-          timer: 2500,
-          showConfirmButton: false
-        });
-      }
       if (result.verificationCode) {
         if (verifyHint) verifyHint.textContent = '(Demo: tu código es ' + result.verificationCode + ')';
       }
@@ -471,13 +448,6 @@ function initAuth() {
       return true;
     } catch (error) {
       var msg = error.message || '';
-      if (window.Swal) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error al registrar',
-          text: msg || 'No se pudo crear la cuenta.'
-        });
-      }
       if (msg.includes('correo ya está registrado')) {
         showFieldError(clientForm, 'email', 'Este correo ya está en uso. Intenta iniciar sesión.');
         setStatus('');
@@ -504,15 +474,6 @@ function initAuth() {
       }
 
       setStatus('Cuenta creada. Verifica tu correo electrónico.');
-      if (window.Swal) {
-        Swal.fire({
-          icon: 'success',
-          title: '¡Cuenta profesional creada!',
-          text: 'Revisa tu correo para verificar tu cuenta.',
-          timer: 2500,
-          showConfirmButton: false
-        });
-      }
       if (result.verificationCode) {
         if (verifyHint) verifyHint.textContent = '(Demo: tu código es ' + result.verificationCode + ')';
       }
@@ -520,13 +481,6 @@ function initAuth() {
       return true;
     } catch (error) {
       var msg = error.message || '';
-      if (window.Swal) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error al registrar',
-          text: msg || 'No se pudo crear la cuenta.'
-        });
-      }
       if (msg.includes('correo ya está registrado')) {
         showFieldError(proForm, 'email', 'Este correo ya está en uso. Intenta iniciar sesión.');
         setStatus('');
@@ -626,6 +580,8 @@ function initAuth() {
     });
     forgotBackBtn.addEventListener('click', function() {
       forgotSection.style.display = 'none';
+      forgotForm.hidden = false;
+      if (resetForm) { resetForm.hidden = true; resetForm.reset(); }
       loginForm.style.display = '';
     });
   }
@@ -638,8 +594,34 @@ function initAuth() {
         setStatus('Ingresa un correo válido.');
         return;
       }
-      setStatus('Si el correo existe, recibirás instrucciones para restablecer tu contraseña.');
-      forgotForm.reset();
+      window.HodeApi.forgotPassword({ email: email.trim() }).then(function(res) {
+        resetEmail = email.trim();
+        forgotForm.hidden = true;
+        if (resetForm) resetForm.hidden = false;
+        setStatus('Si existe una cuenta con ese correo, te enviamos un código de 6 dígitos.' + (res && res.code ? ' (Desarrollo: ' + res.code + ')' : ''));
+      }).catch(function(err) {
+        setStatus(err.message || 'No pudimos enviar el código. Intenta de nuevo.');
+      });
+    });
+  }
+
+  if (resetForm) {
+    resetForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = new FormData(resetForm);
+      window.HodeApi.resetPassword({
+        email: resetEmail,
+        code: String(data.get('code') || '').trim(),
+        password: String(data.get('password') || '')
+      }).then(function() {
+        resetForm.reset();
+        resetForm.hidden = true;
+        forgotForm.hidden = false;
+        if (forgotSection) forgotSection.style.display = 'none';
+        setStatus('Contraseña actualizada. Ya puedes iniciar sesión con la nueva.');
+      }).catch(function(err) {
+        setStatus(err.message || 'No pudimos cambiar la contraseña.');
+      });
     });
   }
 
@@ -705,10 +687,6 @@ function initAuth() {
   window.HodeAuth = {
     isAuthenticated: function() { return Boolean(readSession()); },
     getSession: function() { return readSession(); },
-    getCurrentUser: function() {
-      const session = readSession();
-      return session ? session.user : null;
-    },
     logout: async function() {
       try { await window.HodeApi.logout(); } catch (error) { /* noop */ }
       localStorage.removeItem(STORAGE_SESSION);

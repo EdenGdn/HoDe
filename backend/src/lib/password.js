@@ -7,3 +7,6 @@ export async function hashPassword(value) {
 export async function comparePassword(value, hash) {
   return bcrypt.compare(value, hash);
 }
+
+/* Hash válido de relleno: iguala el tiempo de respuesta cuando el correo no existe. */
+export const DUMMY_HASH = bcrypt.hashSync('hode-dummy-password', 10);

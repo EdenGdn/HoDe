@@ -3,44 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HoDe - Conecta con Profesionales Verificados</title>
-  <meta name="description" content="Plataforma que conecta clientes con profesionales verificados de forma rápida y confiable.">
+  <title>HoDe · Encuentra al profesional indicado</title>
+  <meta name="description" content="HoDe conecta clientes con profesionales independientes. Identidad verificable, chat directo y precio acordado entre las partes.">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#4361ee">
-  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <meta property="og:title" content="HoDe · Encuentra al profesional indicado">
+  <meta property="og:description" content="Profesionales independientes con identidad verificable, chat directo y precio acordado.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 9 9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    </defs>
+  </svg>
+
   <header class="header" id="header">
     <div class="container header__container">
-      <div class="header__logo">HoDe</div>
-      <nav class="header__nav">
+      <a href="#hero" class="header__logo" aria-label="HoDe, ir al inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4361ee"/><path d="M9 23V9m14 14V9M9 16h14" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>HoDe</span></a>
+      <nav class="header__nav" aria-label="Principal">
         <a href="#how-it-works" class="header__link">Cómo funciona</a>
         <a href="#professionals" class="header__link">Profesionales</a>
-        <a href="#testimonials" class="header__link">Testimonios</a>
+        <a href="#testimonials" class="header__link">Reseñas</a>
       </nav>
-      <button type="button" class="btn btn-primary header__cta" data-open-auth="login">Iniciar sesión</button>
+      <div class="header__actions">
+        <button type="button" class="btn btn-ghost header__offer" data-open-auth="pro">Ofrecer servicios</button>
+        <button type="button" class="btn btn-primary header__cta" data-open-auth="login">Iniciar sesión</button>
+        <a href="#dashboard" class="btn btn-secondary header__account">Mi panel</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="hero">
-      <div class="hero__background"></div>
-      <div class="hero__parallax"></div>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="container hero__content">
-        <h1 class="hero__title">Conecta con profesionales verificados al instante</h1>
-        <p class="hero__subtitle">Encuentra expertos confiables para tus proyectos. Contratación rápida, segura y transparente.</p>
-        <div class="hero__buttons">
-          <a href="#professionals" class="btn btn-primary">Encontrar profesionales</a>
-          <button type="button" class="btn btn-secondary" data-open-auth="pro">Ofrecer mis servicios</button>
+        <h1 class="hero__title" id="hero-title">Encuentra a la persona indicada para tu proyecto</h1>
+        <p class="hero__subtitle">Profesionales independientes con identidad verificable. Conversas con ellos primero y acuerdan el precio entre ustedes.</p>
+        <form class="hero-search" id="hero-search" role="search">
+          <label class="hero-search__field" for="hero-query">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">¿Qué necesitas?</span>
+            <input id="hero-query" class="hero-search__input" type="search" placeholder="Plomero, diseñadora, electricista…" autocomplete="off" maxlength="60">
+          </label>
+          <button type="submit" class="btn btn-primary">Buscar profesionales</button>
+        </form>
+        <div class="hero__chips" role="group" aria-label="Búsquedas frecuentes">
+          <button type="button" class="chip" data-hero-query="Hogar">Hogar</button>
+          <button type="button" class="chip" data-hero-query="Electricista">Electricidad</button>
+          <button type="button" class="chip" data-hero-query="Plomero">Plomería</button>
+          <button type="button" class="chip" data-hero-query="Diseño">Diseño</button>
+          <button type="button" class="chip" data-hero-query="Marketing">Marketing</button>
+          <button type="button" class="chip" data-hero-query="Web">Desarrollo web</button>
+        </div>
+        <div class="hero__foot">
+          <span>¿Ofreces un servicio? <button type="button" class="hero__offer" data-open-auth="pro">Crea tu perfil</button></span>
+          <span class="hero__count" id="hero-count" hidden></span>
         </div>
       </div>
-      <aside class="hero__mockup" aria-label="Estado rápido de HoDe">
-        <h3>Estado HoDe</h3>
-        <p>Disponibles ahora: <strong id="hero-online-count">+120</strong></p>
-        <p>Tiempo de respuesta promedio: <strong>18 min</strong></p>
-      </aside>
     </section>
 
     <!-- ── DASHBOARD (visible post-login) ── -->
@@ -48,47 +95,69 @@
       <div class="container">
         <div class="dashboard__header">
           <div>
-            <h2 class="dashboard__title">Bienvenido, <span id="dashboard-user-name"></span> 👋</h2>
+            <h2 class="dashboard__title">Bienvenido, <span id="dashboard-user-name"></span> </h2>
             <p class="dashboard__subtitle">Aquí tienes un resumen de tu cuenta y recomendaciones cercanas.</p>
           </div>
           <button type="button" class="btn btn-secondary" id="dashboard-logout">Cerrar sesión</button>
         </div>
         <div class="dashboard__grid">
           <article class="dashboard__card dashboard__card--profile">
-            <h3>👤 Mi perfil</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Mi perfil</h3>
             <div id="dashboard-profile-info">
               <p class="dashboard__meta"><strong>Rol:</strong> <span id="dash-role"></span></p>
               <p class="dashboard__meta"><strong>Correo:</strong> <span id="dash-email"></span></p>
               <p class="dashboard__meta"><strong>Ciudad:</strong> <span id="dash-city">Sin definir</span></p>
             </div>
             <button type="button" class="btn btn-secondary dashboard__action" data-dash-action="profile">Editar perfil</button>
+            <!-- Identity Validation -->
+            <div id="identity-panel" class="identity-panel" style="display:none">
+              <h4 class="identity-panel__title"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Validación de identidad</h4>
+              <p class="identity-panel__desc">Verifica tu identidad para obtener la insignia de verificado y mayor confianza.</p>
+              <div id="identity-status-badge"></div>
+              <form id="identity-form" class="identity-form" style="display:none">
+                <label for="id-fullname">Nombre completo (como aparece en tu documento)</label>
+                <input id="id-fullname" name="fullName" type="text" placeholder="Ej. Juan Pérez López" required minlength="2" maxlength="100">
+                <label for="id-doctype">Tipo de documento</label>
+                <select id="id-doctype" name="documentType">
+                  <option value="ine">INE / IFE</option>
+                  <option value="pasaporte">Pasaporte</option>
+                  <option value="cedula">Cédula profesional</option>
+                  <option value="licencia">Licencia de conducir</option>
+                </select>
+                <label for="id-docnum">Número de documento</label>
+                <input id="id-docnum" name="documentId" type="text" placeholder="Ej. IDMEX123456789" required minlength="4" maxlength="32">
+                <button type="submit" class="btn btn-primary">Enviar para verificación</button>
+                <p id="identity-form-status" role="status"></p>
+              </form>
+            </div>
           </article>
           <article class="dashboard__card dashboard__card--location">
-            <h3>📍 Tu ubicación</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Tu ubicación</h3>
             <p id="dashboard-location-text">Activa la ubicación para ver profesionales cerca de ti.</p>
-            <button type="button" class="btn btn-primary dashboard__geoloc-btn" id="dashboard-geoloc-btn">📍 Activar ubicación</button>
+            <button type="button" class="btn btn-primary dashboard__geoloc-btn" id="dashboard-geoloc-btn"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Activar ubicación</button>
           </article>
           <article class="dashboard__card dashboard__card--nearby">
-            <h3>🏆 Profesionales cerca de ti</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg> Profesionales cerca de ti</h3>
             <div id="dashboard-nearby-list" class="dashboard__nearby-list">
               <p class="dashboard__empty">Activa tu ubicación para ver recomendaciones.</p>
             </div>
           </article>
           <article class="dashboard__card dashboard__card--actions">
-            <h3>⚡ Acciones rápidas</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Acciones rápidas</h3>
             <div class="dashboard__quick-actions">
-              <button type="button" class="dashboard__quick-btn" data-dash-action="messages">💬 Mensajes</button>
-              <button type="button" class="dashboard__quick-btn" data-dash-action="search">🔍 Buscar profesional</button>
-              <button type="button" class="dashboard__quick-btn" data-dash-action="settings">⚙️ Configuraciones</button>
-              <button type="button" class="dashboard__quick-btn" data-dash-action="history">📋 Historial</button>
-              <button type="button" class="dashboard__quick-btn" data-dash-action="admin">🛡️ Admin</button>
+              <button type="button" class="dashboard__quick-btn" data-dash-action="messages"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Mensajes</button>
+              <button type="button" class="dashboard__quick-btn" data-dash-action="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Buscar profesional</button>
+              <button type="button" class="dashboard__quick-btn" data-dash-action="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Configuraciones</button>
+              <button type="button" class="dashboard__quick-btn" data-dash-action="history"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Historial</button>
+              <button type="button" class="dashboard__quick-btn" data-dash-action="subscriptions">Suscripciones</button>
+              <button type="button" class="dashboard__quick-btn" data-dash-action="admin"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Admin</button>
             </div>
           </article>
         </div>
         <!-- Pro services section (hidden for clients) -->
         <div id="dashboard-pro-section" class="dashboard__pro-section dashboard__pro-section--hidden">
-          <h3 class="dashboard__section-title">📦 Mis publicaciones de servicio</h3>
-          <p class="dashboard__section-desc">Publica hasta 3 servicios para que los clientes puedan encontrarte. No se permiten publicaciones duplicadas.</p>
+          <h3 class="dashboard__section-title"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Mis publicaciones de servicio</h3>
+          <p class="dashboard__section-desc">Publica hasta <span id="svc-max-slots">3</span> servicios para que los clientes puedan encontrarte. No se permiten publicaciones duplicadas.</p>
           <div id="dashboard-services-list" class="dashboard__services-list"></div>
           <div id="dashboard-services-form-wrap" class="dashboard__services-form-wrap">
             <h4>Agregar nuevo servicio</h4>
@@ -99,18 +168,78 @@
               <input id="svc-category" name="category" type="text" placeholder="Ej. Electricidad, Diseño, Web" required minlength="2" maxlength="60">
               <label for="svc-description">Descripción del servicio</label>
               <textarea id="svc-description" name="description" rows="3" placeholder="Describe qué incluye tu servicio..." required minlength="10" maxlength="500"></textarea>
-              <label for="svc-price">Precio (USD)</label>
-              <input id="svc-price" name="price" type="number" min="1" max="100000" step="0.01" placeholder="Ej. 50" required>
+              <label for="svc-price">Precio estimado (MXN)</label>
+              <input id="svc-price" name="price" type="number" min="1" max="999999" step="1" placeholder="Ej. 500" required>
+              <small class="dashboard__price-hint">Precio referencia — el monto final se acuerda en el chat.</small>
               <button type="submit" class="btn btn-primary">Publicar servicio</button>
               <p id="svc-status" class="dashboard__svc-status" role="status"></p>
             </form>
           </div>
+
+          <!-- Subscription panel for pro users -->
+          <div id="subscription-panel" class="subscription-panel">
+            <h3 class="subscription-panel__title">Suscripciones HoDe</h3>
+            <p class="subscription-panel__desc">Destaca tu perfil, obtén más publicaciones y accede a beneficios exclusivos.</p>
+            <div id="subscription-current" class="subscription-panel__current" style="display:none">
+              <span class="subscription-panel__current-badge" id="sub-current-icon"></span>
+              <div class="subscription-panel__current-info">
+                <strong id="sub-current-name">Plan actual</strong>
+                <small id="sub-current-detail"></small>
+              </div>
+              <button type="button" class="btn btn-secondary" id="sub-cancel-btn">Cancelar suscripción</button>
+            </div>
+            <div id="subscription-tiers" class="subscription-tiers"></div>
+          </div>
+
+          <!-- Analytics Panel (Master tier only) -->
+          <div id="analytics-panel" class="analytics-panel analytics-panel--hidden">
+            <h3 class="analytics-panel__title"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> Panel de Analíticas</h3>
+            <p class="analytics-panel__subtitle">Exclusivo para suscriptores Master. Visualiza tu rendimiento y posición.</p>
+            <div id="analytics-stats" class="analytics-panel__stats"></div>
+            <div id="analytics-chart" class="analytics-panel__chart">
+              <h4 class="analytics-panel__chart-title">Vistas de perfil (últimos 7 días)</h4>
+              <div id="analytics-chart-bars" class="analytics-chart-bars"></div>
+            </div>
+            <div id="analytics-ranking" class="analytics-panel__ranking"></div>
+          </div>
         </div>
 
-        <!-- Worker profile editor (hidden for clients) -->
-        <div id="worker-profile-panel" class="dashboard__worker-profile dashboard__worker-profile--hidden" style="margin-top: 2rem; padding: 2rem; background: #fafafa; border-radius: 12px; border: 1px solid #e5e7eb;">
-          <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 600;">👨‍💼 Perfil Profesional</h3>
-          <form id="worker-profile-form"></form>
+        <!-- Client needs section (hidden for pro) -->
+        <div id="my-client-needs" class="dashboard__client-section" style="display:none">
+          <h3 class="my-client-needs__title"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Mis publicaciones de necesidad</h3>
+          <p class="dashboard__section-desc">Publica lo que necesitas y deja que los profesionales te contacten.</p>
+          <div id="my-client-needs-list"></div>
+          <div id="client-need-form-wrap">
+            <h4>Publicar nueva necesidad</h4>
+            <form id="client-need-form" class="client-need-form">
+              <label for="cn-title">¿Qué necesitas?</label>
+              <input id="cn-title" name="title" type="text" placeholder="Ej. Reparación de fuga en baño" required minlength="3" maxlength="120">
+              <label for="cn-category">Categoría</label>
+              <input id="cn-category" name="category" type="text" placeholder="Ej. Plomería, Electricidad, Diseño" required minlength="2" maxlength="60">
+              <label for="cn-description">Descripción detallada</label>
+              <textarea id="cn-description" name="description" rows="3" placeholder="Describe el problema o lo que necesitas con el mayor detalle posible..." required minlength="10" maxlength="600"></textarea>
+              <label for="cn-budget">Presupuesto estimado</label>
+              <input id="cn-budget" name="budget" type="text" placeholder="Ej. $500 - $1,500 MXN" required minlength="1" maxlength="60">
+              <small class="dashboard__price-hint">Indica un rango estimado — el precio final se acuerda con el profesional.</small>
+              <button type="submit" class="btn btn-primary">Publicar necesidad</button>
+              <p id="client-need-status" class="client-need__status" role="status"></p>
+            </form>
+          </div>
+
+          <!-- Client subscription panel -->
+          <div id="client-sub-panel" class="client-sub-panel" style="display:none">
+            <h3 class="client-sub-panel__title">Suscripciones para Clientes</h3>
+            <p class="client-sub-panel__desc">Mejora tu experiencia, accede a los mejores profesionales y destaca tus publicaciones.</p>
+            <div id="client-sub-current" class="client-sub-panel__current" style="display:none">
+              <span class="client-sub-panel__current-badge" id="client-sub-current-icon"></span>
+              <div class="client-sub-panel__current-info">
+                <strong id="client-sub-current-name">Plan actual</strong>
+                <small id="client-sub-current-detail"></small>
+              </div>
+              <button type="button" class="btn btn-secondary" id="client-sub-cancel-btn">Cancelar suscripción</button>
+            </div>
+            <div id="client-sub-tiers" class="subscription-tiers"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -118,7 +247,7 @@
     <!-- ── HIRING HISTORY ── -->
     <section class="section hiring-history hiring-history--hidden" id="hiring-history" aria-label="Historial de contrataciones">
       <div class="container">
-        <h2 class="hiring-history__title">📋 Historial de contrataciones</h2>
+        <h2 class="hiring-history__title"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Historial de contrataciones</h2>
         <div class="hiring-history__filters">
           <button type="button" class="hiring-history__filter is-active" data-hiring-filter="all">Todas</button>
           <button type="button" class="hiring-history__filter" data-hiring-filter="pending">Pendientes</button>
@@ -132,13 +261,14 @@
     <!-- ── ADMIN PANEL ── -->
     <section class="section admin-panel admin-panel--hidden" id="admin-panel" aria-label="Panel de administración">
       <div class="container">
-        <h2 class="admin-panel__title">🛡️ Panel de administración</h2>
+        <h2 class="admin-panel__title"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Panel de administración</h2>
         <div id="admin-stats" class="admin-panel__stats"></div>
         <div class="admin-panel__tabs" id="admin-tabs">
           <button type="button" class="admin-panel__tab is-active" data-admin-tab="users">Usuarios</button>
           <button type="button" class="admin-panel__tab" data-admin-tab="hirings">Contrataciones</button>
           <button type="button" class="admin-panel__tab" data-admin-tab="payments">Pagos</button>
           <button type="button" class="admin-panel__tab" data-admin-tab="reviews">Reseñas</button>
+          <button type="button" class="admin-panel__tab" data-admin-tab="support">Soporte</button>
           <button type="button" class="admin-panel__tab" data-admin-tab="workers">Profesionales</button>
         </div>
         <div id="admin-content" class="admin-panel__content"></div>
@@ -147,60 +277,88 @@
 
     <section class="section how-it-works" id="how-it-works">
       <div class="container">
-        <h2 class="how-it-works__title">¿Cómo funciona?</h2>
-        <div class="how-it-works__grid">
-          <div class="step">
-            <div class="step__icon">1</div>
-            <h3 class="step__title">Publica tu necesidad</h3>
-            <p class="step__description">Describe tu proyecto o servicio requerido con detalles claros.</p>
-          </div>
-          <div class="step">
-            <div class="step__icon">2</div>
-            <h3 class="step__title">Recibe propuestas verificadas</h3>
-            <p class="step__description">Profesionales certificados te contactan con ofertas personalizadas.</p>
-          </div>
-          <div class="step">
-            <div class="step__icon">3</div>
-            <h3 class="step__title">Contrata con confianza</h3>
-            <p class="step__description">Elige al mejor candidato y comienza tu proyecto de inmediato.</p>
-          </div>
-        </div>
+        <h2 class="how-it-works__title">Cómo funciona</h2>
+        <ol class="how-it-works__grid" style="list-style:none;margin:0;padding:0">
+          <li class="step">
+            <div class="step__icon" aria-hidden="true">1</div>
+            <h3 class="step__title">Publica lo que necesitas</h3>
+            <p class="step__description">Cuéntanos qué servicio buscas, tu presupuesto y tu ciudad.</p>
+          </li>
+          <li class="step">
+            <div class="step__icon" aria-hidden="true">2</div>
+            <h3 class="step__title">Recibe respuestas</h3>
+            <p class="step__description">Los profesionales interesados te escriben con su propuesta.</p>
+          </li>
+          <li class="step">
+            <div class="step__icon" aria-hidden="true">3</div>
+            <h3 class="step__title">Elige y acuerda por chat</h3>
+            <p class="step__description">Revisa su perfil, conversa con ellos y contrátalos cuando estés seguro.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="section differentiators">
       <div class="container">
-        <h2 class="differentiators__title">¿Por qué elegir HoDe?</h2>
+        <h2 class="differentiators__title">Qué hace diferente a HoDe</h2>
         <div class="differentiators__grid">
-          <div class="differentiator" data-diff-key="verification" role="button" tabindex="0" aria-label="Ver más detalle sobre verificación completa">
-            <div class="differentiator__icon">✓</div>
-            <h3 class="differentiator__title">Verificación completa</h3>
-            <p class="differentiator__description">Todos los profesionales pasan por un riguroso proceso de verificación de identidad y credenciales.</p>
-          </div>
-          <div class="differentiator" data-diff-key="reputation" role="button" tabindex="0" aria-label="Ver más detalle sobre sistema de reputación">
-            <div class="differentiator__icon">⭐</div>
-            <h3 class="differentiator__title">Sistema de reputación</h3>
-            <p class="differentiator__description">Calificaciones y reseñas reales de clientes anteriores garantizan la calidad del servicio.</p>
-          </div>
-          <div class="differentiator" data-diff-key="speed" role="button" tabindex="0" aria-label="Ver más detalle sobre contratación inmediata">
-            <div class="differentiator__icon">⚡</div>
-            <h3 class="differentiator__title">Contratación inmediata</h3>
-            <p class="differentiator__description">Conecta con profesionales disponibles en minutos, no en días.</p>
-          </div>
-          <div class="differentiator" data-diff-key="security" role="button" tabindex="0" aria-label="Ver más detalle sobre seguridad garantizada">
-            <div class="differentiator__icon">🔒</div>
-            <h3 class="differentiator__title">Seguridad garantizada</h3>
-            <p class="differentiator__description">Pagos protegidos y contratos digitales aseguran transacciones seguras.</p>
-          </div>
+          <button type="button" class="differentiator" data-diff-key="verification">
+            <span class="differentiator__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span class="differentiator__title">Identidad verificable</span>
+            <span class="differentiator__description">Los profesionales pueden enviar su documento a revisión y mostrar la insignia de verificado.</span>
+          </button>
+          <button type="button" class="differentiator" data-diff-key="chat">
+            <span class="differentiator__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <span class="differentiator__title">Chat directo</span>
+            <span class="differentiator__description">Habla con el profesional antes de decidir y resuelve tus dudas por escrito.</span>
+          </button>
+          <button type="button" class="differentiator" data-diff-key="price">
+            <span class="differentiator__icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <span class="differentiator__title">Precio de referencia</span>
+            <span class="differentiator__description">Cada servicio muestra un precio estimado. El monto final lo acuerdan ustedes.</span>
+          </button>
+          <button type="button" class="differentiator" data-diff-key="nearby">
+            <span class="differentiator__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <span class="differentiator__title">Cerca de ti</span>
+            <span class="differentiator__description">Activa tu ubicación para ver en el mapa a los profesionales de tu zona.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TÉCNICOS RECOMENDADOS CAROUSEL ── -->
+    <section class="section recommended-carousel" id="recommended-carousel" aria-label="Técnicos Recomendados de tu zona">
+      <div class="container">
+        <h2 class="recommended-carousel__title">Profesionales recomendados</h2>
+        <p class="recommended-carousel__subtitle">Perfiles con suscripción activa en tu zona</p>
+        <div class="recommended-carousel__track-wrapper">
+          <div id="recommended-track" class="recommended-carousel__track"></div>
+        </div>
+        <div class="recommended-carousel__nav">
+          <button type="button" class="recommended-carousel__btn" id="carousel-prev" aria-label="Anterior">‹</button>
+          <button type="button" class="recommended-carousel__btn" id="carousel-next" aria-label="Siguiente">›</button>
         </div>
       </div>
     </section>
 
     <section class="section professionals" id="professionals">
       <div class="container">
-        <h2 class="professionals__title">Profesionales destacados</h2>
+        <h2 class="professionals__title">Profesionales</h2>
+
+        <!-- Toggle to show client needs -->
+        <div class="client-needs-toggle">
+          <button type="button" class="client-needs-toggle__btn" id="toggle-client-needs">Ver publicaciones de clientes</button>
+        </div>
+
+        <!-- Client needs public section (initially hidden) -->
+        <div id="client-needs-section" class="client-needs-section" style="display:none">
+          <h3 class="client-needs-section__title">Necesidades publicadas por clientes</h3>
+          <input type="search" id="client-needs-search" class="client-needs__search" placeholder="Buscar por título, categoría, ciudad..." autocomplete="off">
+          <div id="client-needs-list" class="client-needs__list"></div>
+        </div>
+
         <div class="professionals__geoloc-banner" id="geoloc-banner">
-          <p>📍 Activa tu ubicación para ver profesionales cerca de ti y obtener recomendaciones personalizadas.</p>
+          <p>Activa tu ubicación para ver profesionales cerca de ti.</p>
           <button type="button" class="btn btn-primary" id="geoloc-banner-btn">Activar ubicación</button>
           <button type="button" class="professionals__geoloc-dismiss" id="geoloc-banner-dismiss">✕</button>
         </div>
@@ -216,10 +374,10 @@
     <!-- ── MAP SEARCH ── -->
     <section class="section map-search" id="map-search" aria-label="Mapa de profesionales">
       <div class="container">
-        <h2 class="map-search__title">🗺️ Encuentra profesionales en el mapa</h2>
+        <h2 class="map-search__title"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg> Encuentra profesionales en el mapa</h2>
         <div class="map-search__controls">
           <input type="search" id="map-search-input" class="map-search__input" placeholder="Buscar por nombre, especialidad o ciudad...">
-          <button type="button" class="btn btn-primary btn--sm" id="map-locate-btn">📍 Mi ubicación</button>
+          <button type="button" class="btn btn-primary btn--sm" id="map-locate-btn"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Mi ubicación</button>
         </div>
         <div id="hode-map" class="map-search__map" aria-label="Mapa de profesionales"></div>
       </div>
@@ -247,7 +405,7 @@
               <label for="chat-input" class="messages__label">Escribe un mensaje</label>
               <div class="messages__input-row">
                 <input id="chat-input" class="messages__input" type="text" maxlength="220" placeholder="Hola, me interesa tu servicio..." required>
-                <button type="button" class="btn btn-secondary btn--sm" id="chat-pay-btn" title="Enviar pago">💳</button>
+                <button type="button" class="btn btn-secondary btn--sm" id="chat-pay-btn" title="Enviar pago"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Pagar</button>
                 <button type="submit" class="btn btn-primary">Enviar</button>
               </div>
             </form>
@@ -258,27 +416,8 @@
 
     <section class="section testimonials" id="testimonials">
       <div class="container">
-        <h2 class="testimonials__title">Lo que dicen nuestros usuarios</h2>
-        <div id="testimonials-grid" class="testimonials__grid">
-          <div class="testimonial">
-            <div class="testimonial__stars">★★★★★</div>
-            <p class="testimonial__quote">"Encontré un desarrollador excelente en menos de una hora. El proceso fue muy sencillo y el resultado superó mis expectativas."</p>
-            <div class="testimonial__author">Juan Pérez</div>
-            <div class="testimonial__role">Emprendedor</div>
-          </div>
-          <div class="testimonial">
-            <div class="testimonial__stars">★★★★★</div>
-            <p class="testimonial__quote">"La verificación de profesionales me dio mucha confianza. Contraté a alguien para reparar mi casa y todo salió perfecto."</p>
-            <div class="testimonial__author">Laura Martínez</div>
-            <div class="testimonial__role">Dueña de casa</div>
-          </div>
-          <div class="testimonial">
-            <div class="testimonial__stars">★★★★★</div>
-            <p class="testimonial__quote">"Como profesional, HoDe me ha permitido encontrar más clientes. La plataforma es intuitiva y segura."</p>
-            <div class="testimonial__author">Roberto Sánchez</div>
-            <div class="testimonial__role">Plomero certificado</div>
-          </div>
-        </div>
+        <h2 class="testimonials__title">Reseñas de la comunidad</h2>
+        <div id="testimonials-grid" class="testimonials__grid" aria-live="polite"></div>
 
         <div class="testimonials__form-wrapper" id="testimonial-form-wrapper">
           <h3 class="testimonials__form-title">Comparte tu experiencia</h3>
@@ -287,11 +426,11 @@
             <div class="testimonials__rating-picker" id="testimonial-rating-picker">
               <span>Tu calificación:</span>
               <div class="testimonials__stars-input">
-                <button type="button" class="testimonials__star-btn" data-star="1">★</button>
-                <button type="button" class="testimonials__star-btn" data-star="2">★</button>
-                <button type="button" class="testimonials__star-btn" data-star="3">★</button>
-                <button type="button" class="testimonials__star-btn" data-star="4">★</button>
-                <button type="button" class="testimonials__star-btn is-active" data-star="5">★</button>
+                <button type="button" class="testimonials__star-btn is-active" data-star="1" aria-label="1 estrella">★</button>
+                <button type="button" class="testimonials__star-btn is-active" data-star="2" aria-label="2 estrellas">★</button>
+                <button type="button" class="testimonials__star-btn is-active" data-star="3" aria-label="3 estrellas">★</button>
+                <button type="button" class="testimonials__star-btn is-active" data-star="4" aria-label="4 estrellas">★</button>
+                <button type="button" class="testimonials__star-btn is-active" data-star="5" aria-label="5 estrellas">★</button>
               </div>
             </div>
             <textarea id="testimonial-text" class="testimonials__textarea" placeholder="Cuéntanos cómo fue tu experiencia con HoDe..." maxlength="500" rows="3" required></textarea>
@@ -307,11 +446,11 @@
 
     <section class="section cta" id="cta">
       <div class="container cta__content">
-        <h2 class="cta__title">¿Listo para comenzar?</h2>
-        <p class="cta__subtitle">Únete a miles de usuarios que ya confían en HoDe para sus proyectos.</p>
+        <h2 class="cta__title">Crea tu cuenta en HoDe</h2>
+        <p class="cta__subtitle">Contrata un servicio o ofrece el tuyo. Registrarte es gratis.</p>
         <div class="cta__buttons">
-          <button type="button" class="btn" data-open-auth="client">Soy cliente</button>
-          <button type="button" class="btn" data-open-auth="pro">Soy profesional</button>
+          <button type="button" class="btn" data-open-auth="client">Quiero contratar</button>
+          <button type="button" class="btn" data-open-auth="pro">Quiero ofrecer servicios</button>
         </div>
       </div>
     </section>
@@ -319,39 +458,29 @@
 
   <footer class="footer">
     <div class="container footer__container">
-      <div class="footer__section">
+      <div class="footer__brand">
         <h3>HoDe</h3>
-        <p>Conectando talento verificado con oportunidades reales.</p>
+        <p>Plataforma que conecta clientes con profesionales independientes.</p>
       </div>
-      <div class="footer__section">
-        <h3>Enlaces</h3>
+      <nav class="footer__section" aria-label="Secciones">
+        <h3>Explorar</h3>
         <ul class="footer__links">
-          <li><a href="#" class="footer__link">Cómo funciona</a></li>
-          <li><a href="#" class="footer__link">Profesionales</a></li>
-          <li><a href="#" class="footer__link">Precios</a></li>
-          <li><a href="#" class="footer__link">Soporte</a></li>
+          <li><a href="#how-it-works" class="footer__link">Cómo funciona</a></li>
+          <li><a href="#professionals" class="footer__link">Profesionales</a></li>
+          <li><a href="#testimonials" class="footer__link">Reseñas</a></li>
         </ul>
-      </div>
+      </nav>
       <div class="footer__section">
-        <h3>Legal</h3>
+        <h3>Cuenta</h3>
         <ul class="footer__links">
-          <li><a href="#" class="footer__link">Términos de servicio</a></li>
-          <li><a href="#" class="footer__link">Política de privacidad</a></li>
-          <li><a href="#" class="footer__link">Política de cookies</a></li>
+          <li><button type="button" class="footer__link" data-open-auth="login">Iniciar sesión</button></li>
+          <li><button type="button" class="footer__link" data-open-auth="client">Registrarme como cliente</button></li>
+          <li><button type="button" class="footer__link" data-open-auth="pro">Registrarme como profesional</button></li>
         </ul>
-      </div>
-      <div class="footer__section">
-        <h3>Síguenos</h3>
-        <div class="footer__social">
-          <a href="#" class="footer__social-link">📘</a>
-          <a href="#" class="footer__social-link">🐦</a>
-          <a href="#" class="footer__social-link">📷</a>
-          <a href="#" class="footer__social-link">💼</a>
-        </div>
       </div>
     </div>
-    <div class="footer__bottom">
-      <p>&copy; 2024 HoDe. Todos los derechos reservados.</p>
+    <div class="container footer__bottom">
+      <p>&copy; <span data-current-year>2026</span> HoDe</p>
     </div>
   </footer>
 
@@ -377,19 +506,20 @@
     <div class="payment-modal__overlay" data-close-payment></div>
     <div class="payment-modal__panel">
       <button type="button" class="payment-modal__close" data-close-payment aria-label="Cerrar pago">✕</button>
-      <h3 class="payment-modal__title">💳 Realizar pago</h3>
+      <h3 class="payment-modal__title"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg> Realizar pago</h3>
       <div id="payment-summary" class="payment-modal__summary"></div>
       <form id="payment-form" class="payment-modal__form">
-        <label for="payment-amount">Monto (USD)</label>
-        <input type="number" id="payment-amount" class="payment-modal__input" min="1" step="0.01" required>
+        <label for="payment-amount">Monto acordado (MXN)</label>
+        <input type="number" id="payment-amount" class="payment-modal__input payment-modal__amount" min="1" step="0.01" readonly required aria-describedby="payment-amount-help">
+        <p id="payment-amount-help" class="payment-modal__help">El monto es el de la contratación y no se puede modificar aquí.</p>
         <p class="payment-modal__label">Método de pago</p>
         <div class="payment-methods" id="payment-methods">
-          <label class="payment-method"><input type="radio" name="paymentMethod" value="paypal" checked><span class="payment-method__card"><strong>PayPal</strong><small>Pago seguro internacional</small></span></label>
-          <label class="payment-method"><input type="radio" name="paymentMethod" value="stripe"><span class="payment-method__card"><strong>Stripe</strong><small>Tarjeta de crédito/débito</small></span></label>
-          <label class="payment-method"><input type="radio" name="paymentMethod" value="mercadopago"><span class="payment-method__card"><strong>MercadoPago</strong><small>Pagos en Latinoamérica</small></span></label>
-          <label class="payment-method"><input type="radio" name="paymentMethod" value="wise"><span class="payment-method__card"><strong>Wise</strong><small>Transferencia internacional</small></span></label>
-          <label class="payment-method"><input type="radio" name="paymentMethod" value="bank_transfer"><span class="payment-method__card"><strong>Transferencia bancaria</strong><small>Depósito directo</small></span></label>
+          <label class="payment-method"><input type="radio" name="paymentMethod" value="stripe" checked><span class="payment-method__card"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><strong>Tarjeta de crédito o débito</strong></span></label>
+          <label class="payment-method"><input type="radio" name="paymentMethod" value="bank_transfer"><span class="payment-method__card"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg><strong>Transferencia SPEI</strong></span></label>
+          <label class="payment-method"><input type="radio" name="paymentMethod" value="mercadopago"><span class="payment-method__card"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><strong>Mercado Pago</strong></span></label>
         </div>
+        <!-- Card fields (shown for stripe) -->
+        <p id="payment-notice" class="payment-modal__notice" role="note"></p>
         <button type="submit" class="btn btn-primary payment-modal__submit">Confirmar pago</button>
         <p id="payment-status" class="payment-modal__status" role="status"></p>
       </form>
@@ -397,10 +527,9 @@
   </div>
 
   <aside id="chat-dock" class="chat-dock chat-dock--hidden" aria-label="Centro de notificaciones">
-    <div class="chat-dock__handle">
-      <span>🔔</span>
+    <div class="chat-dock__handle" tabindex="0" role="button" aria-label="Notificaciones">
+      <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
       <span class="chat-dock__badge" id="notif-badge" style="display:none">0</span>
-      <small>Centro</small>
     </div>
     <div class="chat-dock__body">
       <div class="chat-dock__header-bar">
@@ -413,7 +542,7 @@
 
   <!-- Push notification permission banner -->
   <div class="push-banner push-banner--hidden" id="push-banner">
-    <p>🔔 Activa las notificaciones para recibir alertas de mensajes y contrataciones.</p>
+    <p>Activa las notificaciones para recibir alertas de mensajes y contrataciones.</p>
     <button type="button" class="btn btn-primary btn--sm" id="push-enable">Activar</button>
     <button type="button" class="btn--sm push-banner__dismiss" id="push-dismiss">No, gracias</button>
   </div>
@@ -425,22 +554,22 @@
     <p class="diff-detail-panel__text" id="diff-detail-text">Haz clic en una caja de “¿Por qué elegir HoDe?” para ver más información.</p>
   </aside>
 
-  <aside class="mini-nav" id="mini-nav" aria-label="Navegación rápida de vista previa">
+  <aside class="mini-nav" id="mini-nav" aria-label="Navegación rápida">
     <button type="button" class="mini-nav__item is-active" data-mini-nav="Inicio" data-mini-target="home" aria-label="Inicio">
-      <span class="mini-nav__icon">🏠</span>
+      <span class="mini-nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
       <span class="mini-nav__label">Inicio</span>
     </button>
     <button type="button" class="mini-nav__item" data-mini-nav="Perfil" data-mini-target="profile" aria-label="Perfil">
-      <span class="mini-nav__icon">👤</span>
+      <span class="mini-nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
       <span class="mini-nav__label">Perfil</span>
     </button>
     <button type="button" class="mini-nav__item" data-mini-nav="Mensajes" data-mini-target="messages" aria-label="Mensajes">
-      <span class="mini-nav__icon">💬</span>
+      <span class="mini-nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
       <span class="mini-nav__label">Mensajes</span>
     </button>
     <button type="button" class="mini-nav__item" data-mini-nav="Configuraciones" data-mini-target="settings" aria-label="Configuraciones">
-      <span class="mini-nav__icon">⚙️</span>
-      <span class="mini-nav__label">Configuraciones</span>
+      <span class="mini-nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span>
+      <span class="mini-nav__label">Ajustes</span>
     </button>
   </aside>
 
@@ -457,13 +586,10 @@
     <div class="support-modal__backdrop" data-close-support></div>
     <div class="support-modal__panel">
       <button type="button" class="support-modal__close" data-close-support aria-label="Cerrar soporte">✕</button>
-      <h3 class="support-modal__title">📩 Contactar soporte</h3>
+      <h3 class="support-modal__title"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Contactar soporte</h3>
       <p class="support-modal__subtitle">Envíanos tu consulta y te responderemos lo antes posible.</p>
       <form id="support-form" class="support-form">
-        <label for="support-name">Nombre</label>
-        <input type="text" id="support-name" name="name" placeholder="Tu nombre" required>
-        <label for="support-email">Correo electrónico</label>
-        <input type="email" id="support-email" name="email" placeholder="tu@correo.com" required>
+        <p class="support-form__note">Te responderemos al correo de tu cuenta. Debes haber iniciado sesión.</p>
         <label for="support-subject">Asunto</label>
         <select id="support-subject" name="subject" required>
           <option value="">Selecciona un tema</option>
@@ -563,7 +689,7 @@
             <button type="submit" class="btn btn-primary">Entrar</button>
             <button type="button" class="auth-form__forgot" id="forgot-password-btn">¿Olvidaste tu contraseña?</button>
           </form>
-          <div class="auth-social">
+          <div class="auth-social" data-social-group hidden>
             <p class="auth-social__divider"><span>o continúa con</span></p>
             <div class="auth-social__buttons">
               <button type="button" class="auth-social__btn auth-social__btn--google" data-social="google">
@@ -577,13 +703,20 @@
             </div>
           </div>
           <div id="forgot-password-section" class="auth-forgot" style="display:none">
-            <p class="auth-forgot__text">Ingresa tu correo y te enviaremos instrucciones para restablecer tu contraseña.</p>
+            <p class="auth-forgot__text">Ingresa tu correo y te enviaremos un código de 6 dígitos para crear una contraseña nueva.</p>
             <form id="forgot-password-form" class="auth-form">
               <label for="forgot-email">Correo electrónico</label>
               <input id="forgot-email" name="email" type="email" required autocomplete="email">
-              <button type="submit" class="btn btn-primary">Enviar instrucciones</button>
-              <button type="button" class="auth-form__forgot" id="forgot-back-btn">Volver a iniciar sesión</button>
+              <button type="submit" class="btn btn-primary">Enviar código</button>
             </form>
+            <form id="reset-password-form" class="auth-form" hidden>
+              <label for="reset-code">Código de 6 dígitos</label>
+              <input id="reset-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code">
+              <label for="reset-password">Contraseña nueva (mínimo 8 caracteres)</label>
+              <input id="reset-password" name="password" type="password" minlength="8" maxlength="120" required autocomplete="new-password">
+              <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+            </form>
+            <button type="button" class="auth-form__forgot" id="forgot-back-btn">Volver a iniciar sesión</button>
           </div>
         </article>
 
@@ -616,7 +749,7 @@
                 <label for="client-city">Ciudad / Ubicación</label>
                 <div class="auth-form__location-row">
                   <input id="client-city" name="city" type="text" placeholder="Ej. Bogotá, Medellín" required>
-                  <button type="button" class="auth-form__geoloc" data-geoloc-target="client-city" title="Usar mi ubicación">📍</button>
+                  <button type="button" class="auth-form__geoloc" data-geoloc-target="client-city" title="Usar mi ubicación"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></button>
                 </div>
                 <span class="auth-form__error" data-field-error="city"></span>
                 <label for="client-need">Tipo de necesidad</label>
@@ -700,7 +833,7 @@
                 <label for="pro-city">Ciudad / Ubicación</label>
                 <div class="auth-form__location-row">
                   <input id="pro-city" name="city" type="text" placeholder="Ej. Bogotá, Medellín" required>
-                  <button type="button" class="auth-form__geoloc" data-geoloc-target="pro-city" title="Usar mi ubicación">📍</button>
+                  <button type="button" class="auth-form__geoloc" data-geoloc-target="pro-city" title="Usar mi ubicación"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></button>
                 </div>
                 <span class="auth-form__error" data-field-error="city"></span>
                 <div class="auth-stepper__nav">
@@ -735,7 +868,7 @@
                   <div class="auth-insurance__toggle">
                     <input type="checkbox" id="pro-insurance-toggle" class="auth-insurance__checkbox">
                     <label for="pro-insurance-toggle" class="auth-insurance__label">
-                      🛡️ Quiero inscribirme al <strong>Seguro Social HoDe</strong>
+                      <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Quiero inscribirme al <strong>Seguro Social HoDe</strong>
                     </label>
                   </div>
                   <div id="pro-insurance-info" class="auth-insurance__info" style="display:none">
@@ -743,11 +876,11 @@
                       <h5>¿Qué es el Seguro Social HoDe?</h5>
                       <p>Es un programa exclusivo para profesionales registrados en HoDe que te brinda cobertura médica, protección ante accidentes laborales y respaldo financiero mientras realizas tus servicios.</p>
                       <ul class="auth-insurance__benefits">
-                        <li>✅ Cobertura médica básica y consultas</li>
-                        <li>✅ Protección contra accidentes laborales</li>
-                        <li>✅ Asistencia legal en disputas con clientes</li>
-                        <li>✅ Respaldo financiero por incapacidad temporal</li>
-                        <li>✅ Descuentos en farmacias y laboratorios aliados</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Cobertura médica básica y consultas</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Protección contra accidentes laborales</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Asistencia legal en disputas con clientes</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Respaldo financiero por incapacidad temporal</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Descuentos en farmacias y laboratorios aliados</li>
                       </ul>
                     </div>
                     <div class="auth-insurance__form-section">
@@ -818,7 +951,7 @@
         <!-- ── VERIFICACIÓN DE CORREO ── -->
         <article class="auth-card auth-card--verify auth-card--hidden" data-auth-panel="verify">
           <div class="auth-verify">
-            <div class="auth-verify__icon">✉️</div>
+            <div class="auth-verify__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
             <h3>Verifica tu correo electrónico</h3>
             <p>Enviamos un código de 6 dígitos a <strong id="verify-email-display"></strong>.</p>
             <form id="verify-email-form" class="auth-form">
@@ -842,37 +975,33 @@
     </div>
   </section>
 
-  <div class="luminic-cursor" id="luminic-cursor"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="js/polyfills.js"></script>
-  <script src="js/config.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/modules/util.js"></script>
+  <script src="js/modules/config.js"></script>
+  <script src="js/modules/shell.js"></script>
   <script src="js/modules/api.js"></script>
   <script src="js/modules/header.js"></script>
   <script src="js/modules/auth.js"></script>
   <script src="js/modules/workers.js"></script>
   <script src="js/modules/messages.js"></script>
-  <script src="js/modules/luminic-cursor.js"></script>
   <script src="js/modules/ui-panels.js"></script>
   <script src="js/modules/geolocation.js"></script>
   <script src="js/modules/dashboard.js"></script>
-  <script src="js/modules/worker-profile-editor.js"></script>
+  <script src="js/modules/dashboard-nav.js"></script>
   <script src="js/modules/testimonials.js"></script>
   <script src="js/modules/notifications.js"></script>
   <script src="js/modules/public-profile.js"></script>
   <script src="js/modules/payments.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="js/modules/geolocation-workers.js"></script>
   <script src="js/modules/map-search.js"></script>
   <script src="js/modules/admin-panel.js"></script>
   <script src="js/modules/hiring-history.js"></script>
+  <script src="js/modules/subscriptions.js"></script>
+  <script src="js/modules/client-needs.js"></script>
+  <script src="js/modules/analytics.js"></script>
+  <script src="js/modules/identity.js"></script>
+  <script src="js/modules/hero-search.js"></script>
   <script src="js/script.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js').catch(function() {});
-      });
-    }
-  </script>
 </body>
 </html>

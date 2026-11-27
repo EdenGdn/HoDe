@@ -1,0 +1,37 @@
+# Blueprint de Render: https://render.com/docs/blueprint-spec
+# Plan gratuito: el servicio se "duerme" tras 15 min sin tráfico (la primera visita tarda ~1 min)
+# y su disco es efímero; por eso los datos viven en MongoDB Atlas (plan gratuito).
+services:
+  - type: web
+    name: hode
+    runtime: node
+    plan: free
+    region: virginia            # elige la más cercana a tu cluster de Atlas (AWS us-east-1)
+    buildCommand: cd backend && npm install --omit=dev
+    startCommand: cd backend && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: JWT_ACCESS_SECRET
+        generateValue: true     # Render genera un valor aleatorio largo
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false             # lo pegas tú en el panel (contiene tu contraseña)
+      - key: MONGODB_DB
+        value: hode
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SEED_SAMPLE_DATA
+        value: "false"
+      - key: DEMO_MODE
+        value: "false"
+      - key: RESEND_API_KEY     # opcional hasta que quieras enviar correos
+        sync: false
+      - key: MAIL_FROM
+        sync: false
