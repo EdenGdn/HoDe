@@ -13,6 +13,12 @@
   });
 
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    /* Si una versión antigua del service worker sirvió archivos viejos, recarga una sola vez al actualizarse. */
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloaded) { reloaded = true; window.location.reload(); }
+    });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () { /* sin SW la app sigue funcionando */ });
     });

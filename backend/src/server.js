@@ -69,7 +69,9 @@ app.use(helmet({
       frameAncestors: ["'none'"]
     }
   },
-  crossOriginEmbedderPolicy: false
+  crossOriginEmbedderPolicy: false,
+  /* OpenStreetMap bloquea los mosaicos del mapa si no llega la cabecera Referer (helmet envía no-referrer por defecto). */
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
 }));
 
 /* Mismo origen por defecto; CORS solo para los orígenes configurados. */

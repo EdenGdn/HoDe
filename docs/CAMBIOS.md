@@ -64,6 +64,12 @@ Encabezado sticky que no tapa el banner, hero con búsqueda funcional, tarjetas 
 - Se retiraron los 4 campos "Seleccionar archivo" del registro (INE, comprobante, título, cédula): no se enviaban a ningún lado. Se explica que la verificación se hace desde el panel.
 - Ejemplos de ciudad colombianos (Bogotá, Medellín) sustituidos por mexicanos.
 
+## Quinta pasada: fallos vistos en producción
+- **Mapa bloqueado ("Access blocked" de OpenStreetMap):** la cabecera de seguridad enviaba `Referrer-Policy: no-referrer` y OpenStreetMap exige el `Referer`. Ahora es `strict-origin-when-cross-origin`.
+- **Registro "sin hacer nada":** el caso del correo ya registrado pintaba el error en un paso oculto. Ahora vuelve al paso 1 y muestra un aviso arriba del formulario. Todos los errores (incluidos los de red) se muestran en ese aviso.
+- Botón en "Procesando…" mientras espera y aviso si el servidor tarda (plan gratuito de Render: hasta ~1 min al despertar).
+- Service worker: si una versión antigua sirvió archivos viejos, la página se recarga una sola vez al actualizarse.
+
 ## Pruebas ejecutadas
 - 57 comprobaciones de API en producción sobre **MongoDB real (8.3.7)** y 53 en desarrollo (autorización, XSS, pagos, cabeceras, estáticos, fotos, soporte).
 - 18 comprobaciones de persistencia contra MongoDB: guardado, escritura incremental, reinicio del servidor, supervivencia de sesiones, IDs sin colisión, logout.

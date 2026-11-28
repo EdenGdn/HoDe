@@ -89,6 +89,61 @@ function initAuth() {
     });
   }
 
+  /* Aviso dentro del formulario: imposible de pasar por alto. */
+  function formAlert(form) {
+    var el = form.querySelector('.auth-form__alert');
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'auth-form__alert';
+      el.setAttribute('role', 'alert');
+      el.hidden = true;
+      form.insertBefore(el, form.firstChild); /* arriba del formulario: visible en cualquier paso */
+    }
+    return el;
+  }
+  function showFormAlert(form, text, kind) {
+    var el = formAlert(form);
+    el.textContent = text;
+    el.className = 'auth-form__alert' + (kind === 'info' ? ' auth-form__alert--info' : '');
+    el.hidden = false;
+    if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function clearFormAlert(form) {
+    var el = form.querySelector('.auth-form__alert');
+    if (el) { el.hidden = true; el.textContent = ''; }
+  }
+
+  /* Botón en "procesando" mientras espera al servidor (el plan gratuito de Render puede tardar ~1 min en despertar). */
+  async function withBusy(form, work) {
+    var btn = form.querySelector('button[type="submit"]');
+    var original = btn ? btn.textContent : '';
+    var slowShown = false;
+    clearFormAlert(form);
+    if (btn) { btn.disabled = true; btn.textContent = 'Procesando…'; }
+    var slow = setTimeout(function() {
+      slowShown = true;
+      showFormAlert(form, 'El servidor estaba en reposo y está despertando. Puede tardar hasta un minuto; no cierres esta ventana.', 'info');
+    }, 5000);
+    try {
+      return await work();
+    } finally {
+      clearTimeout(slow);
+      if (btn) { btn.disabled = false; btn.textContent = original; }
+      if (slowShown) {
+        var el = form.querySelector('.auth-form__alert--info');
+        if (el) { el.hidden = true; el.textContent = ''; }
+      }
+    }
+  }
+
+  function friendlyMessage(error) {
+    var msg = (error && error.message) || '';
+    if (error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(msg)) {
+      return 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo en unos segundos.';
+    }
+    return msg;
+  }
+
   function showGeneralError(message, issues, form) {
     clearFieldErrors(form);
     if (issues && issues.length) {
@@ -101,9 +156,11 @@ function initAuth() {
         }
       }
       setStatus('Revisa los campos marcados en rojo.');
+      showFormAlert(form, 'Revisa los campos marcados en rojo.');
       return;
     }
     setStatus(message || 'Ocurrió un error inesperado.');
+    showFormAlert(form, message || 'Ocurrió un error inesperado. Inténtalo de nuevo.');
   }
 
   /* ── File-upload label updater ── */
@@ -445,7 +502,7 @@ function initAuth() {
     return true;
   }
 
-  async function login(email, password) {
+  async function _login(email, password) {
     clearFieldErrors(loginForm);
     var errors = [];
     if (!email || !email.includes('@')) errors.push({ path: ['email'], message: 'Ingresa un correo válido.' });
@@ -462,21 +519,21 @@ function initAuth() {
       return true;
     } catch (error) {
       var msg = error.message || '';
-      if (msg.toLowerCase().includes('correo') || msg.toLowerCase().includes('contraseña')) {
-        showGeneralError(msg, error.issues, loginForm);
-      } else {
-        showGeneralError(msg, error.issues, loginForm);
-      }
+      showGeneralError(friendlyMessage(error), error.issues, loginForm);
       return false;
     }
   }
+
+  function login(email, password) { return withBusy(loginForm, function() { return _login(email, password); }); }
+  function registerClient(payload) { return withBusy(clientForm, function() { return _registerClient(payload); }); }
+  function registerPro(payload, insuranceData) { return withBusy(proForm, function() { return _registerPro(payload, insuranceData); }); }
 
   /* La verificación por correo solo se pide si el servidor puede enviar el código. */
   function verificationAvailable() {
     return Boolean(window.HodeConfig && window.HodeConfig.emailVerificationEnabled);
   }
 
-  async function registerClient(payload) {
+  async function _registerClient(payload) {
     clearFieldErrors(clientForm);
     try {
       var result = await window.HodeApi.registerClient(payload);
@@ -495,16 +552,18 @@ function initAuth() {
     } catch (error) {
       var msg = error.message || '';
       if (msg.includes('correo ya está registrado')) {
-        showFieldError(clientForm, 'email', 'Este correo ya está en uso. Intenta iniciar sesión.');
+        clientStepper.goToField('email');
+        showFieldError(clientForm, 'email', 'Este correo ya tiene una cuenta.');
+        showFormAlert(clientForm, 'Este correo ya tiene una cuenta. Usa otro correo o inicia sesión con este.');
         setStatus('');
       } else {
-        showGeneralError(msg, error.issues, clientForm);
+        showGeneralError(friendlyMessage(error), error.issues, clientForm);
       }
       return false;
     }
   }
 
-  async function registerPro(payload, insuranceData) {
+  async function _registerPro(payload, insuranceData) {
     clearFieldErrors(proForm);
     try {
       var result = await window.HodeApi.registerPro(payload);
@@ -533,10 +592,12 @@ function initAuth() {
     } catch (error) {
       var msg = error.message || '';
       if (msg.includes('correo ya está registrado')) {
-        showFieldError(proForm, 'email', 'Este correo ya está en uso. Intenta iniciar sesión.');
+        proStepper.goToField('email');
+        showFieldError(proForm, 'email', 'Este correo ya tiene una cuenta.');
+        showFormAlert(proForm, 'Este correo ya tiene una cuenta. Usa otro correo o inicia sesión con este.');
         setStatus('');
       } else {
-        showGeneralError(msg, error.issues, proForm);
+        showGeneralError(friendlyMessage(error), error.issues, proForm);
       }
       return false;
     }

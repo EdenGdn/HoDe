@@ -46,3 +46,8 @@ html[data-payments="off"] #chat-pay-btn { display: none; }
 .support-form__note { margin: 0 0 var(--spacing-sm); color: var(--text-muted); font-size: var(--text-sm); }
 
 .auth-form__note { margin: 0 0 var(--spacing-md); padding: 0.65rem 0.8rem; background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--border-radius); color: var(--text-muted); font-size: var(--text-sm); }
+
+/* Aviso dentro del formulario de acceso */
+.auth-form__alert { margin: var(--spacing-md) 0 var(--spacing-sm); padding: 0.7rem 0.85rem; background: var(--danger-50); border: 1px solid var(--danger-500); border-radius: var(--border-radius); color: var(--text); font-size: var(--text-sm); font-weight: 500; line-height: 1.4; }
+.auth-form__alert--info { background: var(--warning-50); border-color: var(--warning-500); }
+.auth-form__alert[hidden] { display: none; }
