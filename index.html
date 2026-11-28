@@ -735,20 +735,20 @@
             <form id="register-client-form" class="auth-form">
               <div class="auth-stepper__panel is-active" data-stepper-panel="1">
                 <label for="client-name">Nombre completo</label>
-                <input id="client-name" name="name" type="text" required>
+                <input id="client-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required>
                 <span class="auth-form__error" data-field-error="name"></span>
                 <label for="client-email">Correo</label>
                 <input id="client-email" name="email" type="email" required>
                 <span class="auth-form__error" data-field-error="email"></span>
                 <label for="client-phone">Teléfono</label>
-                <input id="client-phone" name="phone" type="tel" required>
+                <input id="client-phone" name="phone" type="tel" minlength="7" maxlength="24" autocomplete="tel" placeholder="Mínimo 7 dígitos" required>
                 <span class="auth-form__error" data-field-error="phone"></span>
                 <button type="button" class="btn btn-primary auth-stepper__next">Siguiente →</button>
               </div>
               <div class="auth-stepper__panel" data-stepper-panel="2">
                 <label for="client-city">Ciudad / Ubicación</label>
                 <div class="auth-form__location-row">
-                  <input id="client-city" name="city" type="text" placeholder="Ej. Bogotá, Medellín" required>
+                  <input id="client-city" name="city" type="text" minlength="2" maxlength="70" placeholder="Ej. San Luis Potosí, Guadalajara" required>
                   <button type="button" class="auth-form__geoloc" data-geoloc-target="client-city" title="Usar mi ubicación"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></button>
                 </div>
                 <span class="auth-form__error" data-field-error="city"></span>
@@ -760,20 +760,7 @@
                   <option>Proyecto digital</option>
                 </select>
                 <span class="auth-form__error" data-field-error="need"></span>
-                <div class="auth-form__upload-group">
-                  <label>INE / Identificación oficial</label>
-                  <label class="auth-form__upload" for="client-ine">
-                    <input id="client-ine" name="ine" type="file" accept="image/*,.pdf">
-                    <span class="auth-form__upload-placeholder" data-upload-label="client-ine">Seleccionar archivo</span>
-                  </label>
-                </div>
-                <div class="auth-form__upload-group">
-                  <label>Comprobante de domicilio</label>
-                  <label class="auth-form__upload" for="client-address-proof">
-                    <input id="client-address-proof" name="addressProof" type="file" accept="image/*,.pdf">
-                    <span class="auth-form__upload-placeholder" data-upload-label="client-address-proof">Seleccionar archivo</span>
-                  </label>
-                </div>
+                <p class="auth-form__note">Tu identidad se verifica después de crear la cuenta, desde tu panel (Resumen → Validación de identidad). No necesitas subir documentos ahora.</p>
                 <div class="auth-stepper__nav">
                   <button type="button" class="btn btn-secondary auth-stepper__prev">← Anterior</button>
                   <button type="button" class="btn btn-primary auth-stepper__next">Siguiente →</button>
@@ -781,14 +768,14 @@
               </div>
               <div class="auth-stepper__panel" data-stepper-panel="3">
                 <label for="client-password">Contraseña</label>
-                <input id="client-password" name="password" type="password" minlength="6" required>
+                <input id="client-password" name="password" type="password" minlength="8" maxlength="120" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
                 <div class="password-strength" data-password-meter="client-password">
                   <div class="password-strength__bar"><div class="password-strength__fill"></div></div>
                   <span class="password-strength__text"></span>
                 </div>
                 <span class="auth-form__error" data-field-error="password"></span>
                 <label for="client-password-confirm">Confirmar contraseña</label>
-                <input id="client-password-confirm" name="passwordConfirm" type="password" minlength="6" required>
+                <input id="client-password-confirm" name="passwordConfirm" type="password" minlength="8" maxlength="120" autocomplete="new-password" required>
                 <span class="auth-form__error" data-field-error="passwordConfirm"></span>
                 <div class="auth-stepper__nav">
                   <button type="button" class="btn btn-secondary auth-stepper__prev">← Anterior</button>
@@ -816,13 +803,13 @@
             <form id="register-pro-form" class="auth-form">
               <div class="auth-stepper__panel is-active" data-stepper-panel="1">
                 <label for="pro-name">Nombre profesional</label>
-                <input id="pro-name" name="name" type="text" required>
+                <input id="pro-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required>
                 <span class="auth-form__error" data-field-error="name"></span>
                 <label for="pro-email">Correo laboral</label>
                 <input id="pro-email" name="email" type="email" required>
                 <span class="auth-form__error" data-field-error="email"></span>
                 <label for="pro-specialty">Especialidad principal</label>
-                <input id="pro-specialty" name="specialty" type="text" required>
+                <input id="pro-specialty" name="specialty" type="text" minlength="2" maxlength="90" placeholder="Ej. Electricista, Diseñadora gráfica" required>
                 <span class="auth-form__error" data-field-error="specialty"></span>
                 <label for="pro-experience">Años de experiencia</label>
                 <input id="pro-experience" name="experience" type="number" min="0" max="60" required>
@@ -832,7 +819,7 @@
               <div class="auth-stepper__panel" data-stepper-panel="2">
                 <label for="pro-city">Ciudad / Ubicación</label>
                 <div class="auth-form__location-row">
-                  <input id="pro-city" name="city" type="text" placeholder="Ej. Bogotá, Medellín" required>
+                  <input id="pro-city" name="city" type="text" minlength="2" maxlength="70" placeholder="Ej. San Luis Potosí, Guadalajara" required>
                   <button type="button" class="auth-form__geoloc" data-geoloc-target="pro-city" title="Usar mi ubicación"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></button>
                 </div>
                 <span class="auth-form__error" data-field-error="city"></span>
@@ -842,25 +829,12 @@
                 </div>
               </div>
               <div class="auth-stepper__panel" data-stepper-panel="3">
-                <div class="auth-form__upload-group">
-                  <label>Título profesional / Cédula</label>
-                  <label class="auth-form__upload" for="pro-title-doc">
-                    <input id="pro-title-doc" name="titleDoc" type="file" accept="image/*,.pdf">
-                    <span class="auth-form__upload-placeholder" data-upload-label="pro-title-doc">Seleccionar archivo</span>
-                  </label>
-                </div>
-                <div class="auth-form__upload-group">
-                  <label>Cédula profesional</label>
-                  <label class="auth-form__upload" for="pro-cedula">
-                    <input id="pro-cedula" name="cedula" type="file" accept="image/*,.pdf">
-                    <span class="auth-form__upload-placeholder" data-upload-label="pro-cedula">Seleccionar archivo</span>
-                  </label>
-                </div>
+                <p class="auth-form__note">La verificación de identidad se hace después de crear la cuenta, desde tu panel (Resumen → Validación de identidad). Aquí solo necesitamos tu número de documento profesional.</p>
                 <label for="pro-id">Número de documento profesional</label>
-                <input id="pro-id" name="document" type="text" required>
+                <input id="pro-id" name="document" type="text" minlength="4" maxlength="32" placeholder="Mínimo 4 caracteres" required>
                 <span class="auth-form__error" data-field-error="document"></span>
                 <label for="pro-bio">Descripción de servicios</label>
-                <textarea id="pro-bio" name="bio" rows="3" required></textarea>
+                <textarea id="pro-bio" name="bio" rows="3" minlength="10" maxlength="500" placeholder="Cuenta tu experiencia (mínimo 10 caracteres)" required></textarea>
                 <span class="auth-form__error" data-field-error="bio"></span>
 
                 <!-- Seguro social HoDe -->
@@ -930,14 +904,14 @@
               </div>
               <div class="auth-stepper__panel" data-stepper-panel="4">
                 <label for="pro-password">Contraseña</label>
-                <input id="pro-password" name="password" type="password" minlength="6" required>
+                <input id="pro-password" name="password" type="password" minlength="8" maxlength="120" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
                 <div class="password-strength" data-password-meter="pro-password">
                   <div class="password-strength__bar"><div class="password-strength__fill"></div></div>
                   <span class="password-strength__text"></span>
                 </div>
                 <span class="auth-form__error" data-field-error="password"></span>
                 <label for="pro-password-confirm">Confirmar contraseña</label>
-                <input id="pro-password-confirm" name="passwordConfirm" type="password" minlength="6" required>
+                <input id="pro-password-confirm" name="passwordConfirm" type="password" minlength="8" maxlength="120" autocomplete="new-password" required>
                 <span class="auth-form__error" data-field-error="passwordConfirm"></span>
                 <div class="auth-stepper__nav">
                   <button type="button" class="btn btn-secondary auth-stepper__prev">← Anterior</button>
@@ -966,6 +940,7 @@
               <button type="submit" class="btn btn-primary">Verificar código</button>
             </form>
             <button type="button" class="auth-form__forgot" id="resend-code-btn">Reenviar código</button>
+            <button type="button" class="auth-form__forgot" id="verify-later-btn">Verificar más tarde</button>
             <p class="auth-verify__hint" id="verify-hint"></p>
           </div>
         </article>

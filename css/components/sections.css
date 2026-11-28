@@ -44,3 +44,5 @@ html[data-payments="off"] #chat-pay-btn { display: none; }
 .messages__bubble--system { align-self: center; max-width: 92%; background: transparent; border: 0; color: var(--text-muted); font-size: var(--text-xs); text-align: center; padding: 0.25rem 0.5rem; }
 
 .support-form__note { margin: 0 0 var(--spacing-sm); color: var(--text-muted); font-size: var(--text-sm); }
+
+.auth-form__note { margin: 0 0 var(--spacing-md); padding: 0.65rem 0.8rem; background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--border-radius); color: var(--text-muted); font-size: var(--text-sm); }

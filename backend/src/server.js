@@ -16,6 +16,7 @@ import adminRoutes from './routes/admin.routes.js';
 import clientNeedsRoutes from './routes/client-needs.routes.js';
 import supportRoutes from './routes/support.routes.js';
 import { hashPassword } from './lib/password.js';
+import { mailConfigured } from './lib/mailer.js';
 import { initStorage, loadPersistedData, startAutoSave, persistData, flushData, closeStorage, storageKind, storagePing, deliverDueNotifications, ensureAdminUser } from './data/store.js';
 
 const app = express();
@@ -114,7 +115,7 @@ app.get('/health', async (_req, res) => {
 
 /* Configuración pública que el frontend necesita para no prometer lo que no existe. */
 app.get('/api/config', (_req, res) => {
-  res.json({ demoMode: env.demoMode, paymentsEnabled: env.demoMode, socialLoginEnabled: env.demoMode });
+  res.json({ demoMode: env.demoMode, paymentsEnabled: env.demoMode, socialLoginEnabled: env.demoMode, emailEnabled: mailConfigured() || env.exposeVerificationCodes });
 });
 
 app.use('/api/auth', authRoutes);

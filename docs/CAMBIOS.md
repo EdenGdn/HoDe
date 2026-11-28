@@ -56,6 +56,14 @@ Encabezado sticky que no tapa el banner, hero con búsqueda funcional, tarjetas 
 - Chat: se eliminaron las respuestas automáticas falsas del profesional ("está escribiendo…"). Los mensajes se actualizan consultando al servidor cada 8 s.
 - Botón "Pagar" del chat oculto cuando los pagos no están disponibles.
 
+## Cuarta pasada: correcciones tras la primera prueba en producción
+- **Los mensajes de error de los formularios nunca se veían** (el CSS los ocultaba y el JS no los mostraba). Corregido.
+- **Registro de profesional "sin hacer nada":** el servidor rechazaba datos de un paso anterior (p. ej. biografía < 10 caracteres) y el error se pintaba en un paso oculto. Ahora cada paso valida los mínimos del servidor, los campos los indican y, si el servidor rechaza algo, se lleva al usuario al paso correcto.
+- **Registro de cliente atascado en "verifica tu correo":** sin correo configurado el código no llega nunca. Ahora, si el servidor no puede enviar correos, el registro entra directo al panel; si puede, se ofrece "Verificar más tarde".
+- Contraseña mínima: el formulario decía 6 y el servidor exige 8; ahora ambos 8.
+- Se retiraron los 4 campos "Seleccionar archivo" del registro (INE, comprobante, título, cédula): no se enviaban a ningún lado. Se explica que la verificación se hace desde el panel.
+- Ejemplos de ciudad colombianos (Bogotá, Medellín) sustituidos por mexicanos.
+
 ## Pruebas ejecutadas
 - 57 comprobaciones de API en producción sobre **MongoDB real (8.3.7)** y 53 en desarrollo (autorización, XSS, pagos, cabeceras, estáticos, fotos, soporte).
 - 18 comprobaciones de persistencia contra MongoDB: guardado, escritura incremental, reinicio del servidor, supervivencia de sesiones, IDs sin colisión, logout.

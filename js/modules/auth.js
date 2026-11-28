@@ -61,7 +61,8 @@ function initAuth() {
     var span = form.querySelector('[data-field-error="' + field + '"]');
     if (span) {
       span.textContent = message;
-      span.style.display = '';
+      span.style.display = 'block'; /* el CSS lo oculta por defecto; '' no lo mostraba */
+      span.setAttribute('role', 'alert');
     }
     var input = form.querySelector('[name="' + field + '"]');
     if (input) {
@@ -92,7 +93,14 @@ function initAuth() {
     clearFieldErrors(form);
     if (issues && issues.length) {
       parseIssues(issues, form);
-      setStatus('');
+      var stepper = form === proForm ? proStepper : form === clientForm ? clientStepper : null;
+      if (stepper) {
+        for (var i = 0; i < issues.length; i++) {
+          var field = issues[i].path && issues[i].path[0];
+          if (field && stepper.goToField(field)) break;
+        }
+      }
+      setStatus('Revisa los campos marcados en rojo.');
       return;
     }
     setStatus(message || 'Ocurrió un error inesperado.');
@@ -175,15 +183,27 @@ function initAuth() {
       var valid = true;
       var form = container.closest('form') || container.querySelector('form');
       if (form) clearFieldErrors(form);
+      var firstBad = null;
       inputs.forEach(function(input) {
-        if (!input.value.trim()) {
+        var value = input.value.trim();
+        var label = FIELD_LABELS[input.name] || input.name;
+        var message = '';
+        if (!value) {
+          message = label + ' es obligatorio.';
+        } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          message = 'Ingresa un correo válido.';
+        } else if (input.minLength > 0 && (input.type === 'password' ? input.value.length : value.length) < input.minLength) {
+          message = label + ' debe tener al menos ' + input.minLength + ' caracteres.';
+        } else if (input.type === 'number' && input.min !== '' && (Number(value) < Number(input.min) || Number(value) > Number(input.max || Infinity))) {
+          message = label + ' debe estar entre ' + input.min + ' y ' + input.max + '.';
+        }
+        if (message) {
           valid = false;
-          if (form) showFieldError(form, input.name, (FIELD_LABELS[input.name] || input.name) + ' es obligatorio.');
-        } else if (input.type === 'email' && !input.value.includes('@')) {
-          valid = false;
-          if (form) showFieldError(form, input.name, 'Ingresa un correo válido.');
+          if (form) showFieldError(form, input.name, message);
+          if (!firstBad) firstBad = input;
         }
       });
+      if (firstBad && firstBad.focus) firstBad.focus();
       return valid;
     }
 
@@ -198,7 +218,15 @@ function initAuth() {
       }
     });
 
-    return { goToStep: goToStep, reset: function() { goToStep(1); } };
+    /* Lleva al usuario al paso que contiene un campo (para mostrarle un error del servidor). */
+    function goToField(name) {
+      for (var i = 0; i < stepPanels.length; i++) {
+        if (stepPanels[i].querySelector('[name="' + name + '"]')) { goToStep(i + 1); return true; }
+      }
+      return false;
+    }
+
+    return { goToStep: goToStep, goToField: goToField, validate: validateCurrentStep, reset: function() { goToStep(1); } };
   }
 
   var clientStepper = initStepper(document.querySelector('[data-stepper="client"]'));
@@ -365,6 +393,14 @@ function initAuth() {
     });
   });
 
+  var verifyLaterBtn = document.getElementById('verify-later-btn');
+  if (verifyLaterBtn) {
+    verifyLaterBtn.addEventListener('click', function() {
+      setStatus('Puedes verificar tu correo más adelante.');
+      completeAccess();
+    });
+  }
+
   if (verifyForm) {
     verifyForm.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -435,11 +471,21 @@ function initAuth() {
     }
   }
 
+  /* La verificación por correo solo se pide si el servidor puede enviar el código. */
+  function verificationAvailable() {
+    return Boolean(window.HodeConfig && window.HodeConfig.emailVerificationEnabled);
+  }
+
   async function registerClient(payload) {
     clearFieldErrors(clientForm);
     try {
       var result = await window.HodeApi.registerClient(payload);
       saveSession(result.user);
+      if (!verificationAvailable()) {
+        setStatus('Cuenta creada. ¡Bienvenido!');
+        completeAccess();
+        return true;
+      }
       setStatus('Cuenta creada. Verifica tu correo electrónico.');
       if (result.verificationCode) {
         if (verifyHint) verifyHint.textContent = '(Demo: tu código es ' + result.verificationCode + ')';
@@ -473,6 +519,11 @@ function initAuth() {
         }
       }
 
+      if (!verificationAvailable()) {
+        setStatus('Cuenta creada. ¡Bienvenido!');
+        completeAccess();
+        return true;
+      }
       setStatus('Cuenta creada. Verifica tu correo electrónico.');
       if (result.verificationCode) {
         if (verifyHint) verifyHint.textContent = '(Demo: tu código es ' + result.verificationCode + ')';
@@ -503,6 +554,7 @@ function initAuth() {
     var pw = String(data.get('password') || '');
     var pwc = String(data.get('passwordConfirm') || '');
     clearFieldErrors(clientForm);
+    if (!clientStepper.validate()) return;
     if (!validatePasswords(clientForm, pw, pwc)) return;
     await registerClient({
       name: String(data.get('name') || ''),
@@ -520,6 +572,7 @@ function initAuth() {
     var pw = String(data.get('password') || '');
     var pwc = String(data.get('passwordConfirm') || '');
     clearFieldErrors(proForm);
+    if (!proStepper.validate()) return;
     if (!validatePasswords(proForm, pw, pwc)) return;
 
     // Collect insurance data if opted in

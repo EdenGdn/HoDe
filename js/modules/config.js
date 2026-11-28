@@ -1,6 +1,6 @@
 /* Pregunta al servidor qué funciones están realmente conectadas, para no prometer lo que no existe. */
 (function () {
-  var config = { demoMode: false, paymentsEnabled: false, socialLoginEnabled: false };
+  var config = { demoMode: false, paymentsEnabled: false, socialLoginEnabled: false, emailVerificationEnabled: false };
   window.HodeConfig = config;
 
   function apply() {
@@ -26,6 +26,7 @@
       config.demoMode = Boolean(data.demoMode);
       config.paymentsEnabled = Boolean(data.paymentsEnabled);
       config.socialLoginEnabled = Boolean(data.socialLoginEnabled);
+      config.emailVerificationEnabled = Boolean(data.emailEnabled);
     })
     .catch(function () { /* sin respuesta: se asume todo desactivado */ })
     .then(apply);
