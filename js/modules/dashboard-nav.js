@@ -17,6 +17,8 @@
 
   var TABS = [
     { id: 'overview', label: 'Resumen', icon: 'home', targets: ['.dashboard__grid'], roles: null },
+    { id: 'inbox', label: 'Mensajes', icon: 'chat', targets: ['#pro-inbox'], roles: ['pro'], badgeKey: 'inbox' },
+    { id: 'requests', label: 'Solicitudes', icon: 'list', targets: ['#pro-requests'], roles: ['pro'], badgeKey: 'requests' },
     { id: 'services', label: 'Mis servicios', icon: 'box', targets: ['#dashboard-pro-section'], roles: ['pro'] },
     { id: 'needs', label: 'Mis necesidades', icon: 'list', targets: ['#my-client-needs'], roles: ['client'] },
     { id: 'hirings', label: 'Contrataciones', icon: 'card', targets: ['#hiring-history'], roles: ['client', 'pro'] },
@@ -42,6 +44,7 @@
   container.insertBefore(bar, header ? header.nextSibling : container.firstChild);
 
   var active = 'overview';
+  var counts = { inbox: 0, requests: 0 };
 
   function role() {
     try {
@@ -65,7 +68,8 @@
     bar.innerHTML = tabs.map(function (tab) {
       var on = tab.id === active;
       return '<button type="button" role="tab" class="dash-tab' + (on ? ' is-active' : '') + '" id="dash-tab-' + tab.id + '" data-tab="' + tab.id + '"' +
-        ' aria-selected="' + on + '" tabindex="' + (on ? '0' : '-1') + '">' + icon(tab.icon) + '<span>' + tab.label + '</span></button>';
+        ' aria-selected="' + on + '" tabindex="' + (on ? '0' : '-1') + '">' + icon(tab.icon) + '<span>' + tab.label + '</span>' +
+        (tab.badgeKey && counts[tab.badgeKey] > 0 ? '<span class="dash-tab__badge" aria-label="' + counts[tab.badgeKey] + ' pendientes">' + counts[tab.badgeKey] + '</span>' : '') + '</button>';
     }).join('');
     var r = role();
     TABS.forEach(function (tab) {
@@ -128,6 +132,7 @@
     }
     if (id === 'admin') window.dispatchEvent(new CustomEvent('hode:showAdmin'));
     render();
+    window.dispatchEvent(new CustomEvent('hode:tabShown', { detail: { id: id } }));
     if (focus) { var b = document.getElementById('dash-tab-' + id); if (b) b.focus(); }
   }
 
@@ -150,13 +155,45 @@
   var ACTION_TO_TAB = { history: 'hirings', subscriptions: 'subscription', admin: 'admin' };
   dashboard.addEventListener('click', function (event) {
     var action = event.target.closest('[data-dash-action]');
-    var tab = action && ACTION_TO_TAB[action.getAttribute('data-dash-action')];
+    var act = action && action.getAttribute('data-dash-action');
+    var tab = act && (ACTION_TO_TAB[act] || (act === 'messages' && role() === 'pro' ? 'inbox' : null));
     if (!tab) return;
     event.stopImmediatePropagation();
     activate(tab);
     var top = bar.getBoundingClientRect().top + window.scrollY - (document.querySelector('.header') ? document.querySelector('.header').offsetHeight : 0) - 8;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }, true);
+
+  function scrollToPanels() {
+    var header = document.querySelector('.header');
+    var top = bar.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  /* El profesional no usa el panel lateral de mensajes (es el del cliente): va a su bandeja. */
+  document.addEventListener('click', function (event) {
+    if (role() !== 'pro') return;
+    if (!event.target.closest('[data-mini-target="messages"]')) return;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    activate('inbox');
+    scrollToPanels();
+  }, true);
+
+  /* Contadores en las pestañas (mensajes sin leer, solicitudes pendientes). */
+  window.addEventListener('hode:inboxCounts', function (event) {
+    counts = { inbox: (event.detail && event.detail.inbox) || 0, requests: (event.detail && event.detail.requests) || 0 };
+    render();
+  });
+  window.addEventListener('hode:goToTab', function (event) { if (event.detail && event.detail.tab) activate(event.detail.tab); });
+
+  /* Tocar una notificación lleva al lugar correspondiente. */
+  window.addEventListener('hode:notificationOpen', function (event) {
+    if (role() !== 'pro') return;
+    var type = event.detail && event.detail.type;
+    var tab = type === 'chat' ? 'inbox' : type === 'hiring' ? 'requests' : null;
+    if (tab) { activate(tab); scrollToPanels(); }
+  });
 
   window.addEventListener('hode:configReady', render);
   window.addEventListener('hode:authCompleted', function () { active = 'overview'; render(); });

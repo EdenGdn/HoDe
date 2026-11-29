@@ -40,7 +40,7 @@ function initNotifications() {
       return;
     }
     dockList.innerHTML = notifications.map(function(n) {
-      return '<button type="button" class="chat-dock__item' + (n.read ? '' : ' chat-dock__item--unread') + '" data-notif-id="' + n.id + '">' +
+      return '<button type="button" class="chat-dock__item' + (n.read ? '' : ' chat-dock__item--unread') + '" data-notif-id="' + n.id + '" data-notif-type="' + escapeHtml(String(n.type || '')) + '">' +
         '<strong>' + escapeHtml(n.title) + '</strong>' +
         '<small>' + escapeHtml(n.body) + '</small>' +
         '<span class="chat-dock__time">' + timeAgo(n.createdAt) + '</span>' +
@@ -75,6 +75,7 @@ function initNotifications() {
       var btn = e.target.closest('[data-notif-id]');
       if (!btn) return;
       var id = Number(btn.getAttribute('data-notif-id'));
+      window.dispatchEvent(new CustomEvent('hode:notificationOpen', { detail: { type: btn.getAttribute('data-notif-type') } }));
       try { await window.HodeApi.markNotificationRead(id); } catch (ex) { /* noop */ }
       btn.classList.remove('chat-dock__item--unread');
       fetchNotifications();

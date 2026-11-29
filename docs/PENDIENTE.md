@@ -16,7 +16,7 @@
 7. `zod` 3.x tiene 2 avisos de `npm audit`; se resuelven con zod 4 (cambio mayor, requiere migrar esquemas).
 
 ## Desarrollo restante
-- UI del profesional: bandeja de chats y contrataciones recibidas (el backend ya existe: `GET /api/chats`, `GET /api/hirings/received`). **Hoy un profesional no puede ver ni responder los mensajes desde la interfaz.**
+- Bandeja del profesional: falta marcar la contratación como completada desde su lado (hoy solo el cliente la completa) y adjuntar archivos al chat.
 - Panel de admin: pestaña de revisión de identidad (endpoints listos: `/api/admin/identity`) y botón para cerrar tickets de soporte (endpoint listo: `POST /api/admin/support/:id/close`).
 - Reseñas **por profesional** (hoy las reseñas son sobre la plataforma, por eso no se muestran estrellas).
 - Rediseño detallado del dashboard (hoy es una cuadrícula de tarjetas heredada), modales de pago/perfil y panel de admin: ya usan los tokens, falta rehacer su estructura.

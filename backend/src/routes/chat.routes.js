@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
 import {
-  addMessage, findChatById, findWorkerById, findWorkerByUserId, findUserById, getUserSettings,
+  addMessage, findChatById, findWorkerById, findWorkerByUserId, findUserById, findHiringById, getUserSettings,
   listChatsByUser, listChatsByWorker, openChat, createNotification, persistData
 } from '../data/store.js';
 import { sendMessageSchema } from '../lib/validators.js';
@@ -26,6 +26,8 @@ function describeChat(chat, role) {
     workerId: chat.workerId,
     createdAt: chat.createdAt,
     role,
+    /* Solo el profesional necesita saber a qué cliente corresponde el chat (para enlazarlo con sus solicitudes). */
+    ...(role === 'worker' ? { clientId: chat.userId } : {}),
     counterpartName: role === 'client' ? (worker ? worker.name : 'Profesional') : (client ? client.name : 'Cliente'),
     lastMessage: chat.messages[chat.messages.length - 1] || null
   };
@@ -55,6 +57,19 @@ router.post('/open', (req, res) => {
   const chat = openChat({ userId: req.user.sub, workerId });
   persistData();
   return res.status(201).json(chat);
+});
+
+/* El profesional abre (o recupera) el chat con un cliente que lo contrató. */
+router.post('/open-from-hiring', (req, res) => {
+  const hiringId = Number(req.body && req.body.hiringId);
+  const worker = findWorkerByUserId(req.user.sub);
+  const hiring = hiringId ? findHiringById(hiringId) : null;
+  if (!worker || !hiring || hiring.workerId !== worker.id) {
+    return res.status(404).json({ message: 'Solicitud no encontrada' });
+  }
+  const chat = openChat({ userId: hiring.userId, workerId: worker.id });
+  persistData();
+  return res.status(201).json({ id: chat.id });
 });
 
 router.get('/:chatId/messages', (req, res) => {

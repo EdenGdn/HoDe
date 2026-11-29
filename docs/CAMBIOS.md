@@ -70,8 +70,16 @@ Encabezado sticky que no tapa el banner, hero con búsqueda funcional, tarjetas 
 - Botón en "Procesando…" mientras espera y aviso si el servidor tarda (plan gratuito de Render: hasta ~1 min al despertar).
 - Service worker: si una versión antigua sirvió archivos viejos, la página se recarga una sola vez al actualizarse.
 
+## Sexta pasada: bandeja del profesional
+- Pestañas **Mensajes** y **Solicitudes** en el panel del profesional, con contadores (mensajes sin leer, solicitudes pendientes).
+- Mensajes: lista de conversaciones con clientes, lectura, respuesta, "no leído" y actualización automática cada 8 s. Móvil: lista o conversación; escritorio: dos columnas.
+- Solicitudes: el profesional ve quién lo contrató, qué pidió y el monto; puede **aceptar, rechazar o cancelar** (el cliente recibe aviso) y **escribirle al cliente** (nuevo endpoint `POST /api/chats/open-from-hiring`).
+- La barra inferior "Mensajes", la acción rápida y las notificaciones llevan al profesional a su bandeja (antes abrían el panel del cliente).
+- Prueba de extremo a extremo con navegador real: el cliente recibe de verdad las respuestas y los cambios de estado.
+
 ## Pruebas ejecutadas
-- 57 comprobaciones de API en producción sobre **MongoDB real (8.3.7)** y 53 en desarrollo (autorización, XSS, pagos, cabeceras, estáticos, fotos, soporte).
+- 62 comprobaciones de API en producción sobre **MongoDB real (8.3.7)** y 58 en desarrollo (autorización, XSS, pagos, cabeceras, estáticos, fotos, soporte).
+- 21 comprobaciones de extremo a extremo de la bandeja del profesional, 9 + 10 del registro (incluye correo repetido, servidor lento y caído).
 - 18 comprobaciones de persistencia contra MongoDB: guardado, escritura incremental, reinicio del servidor, supervivencia de sesiones, IDs sin colisión, logout.
 - 19 comprobaciones de interfaz en jsdom (dev y producción) sin errores de JS propios.
 - CSS: 29 archivos sin errores de sintaxis, imports y variables verificados.

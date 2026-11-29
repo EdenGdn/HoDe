@@ -194,7 +194,7 @@ export function openChat({ userId, workerId }) {
       {
         id: messageSeq++,
         from: 'system',
-        content: 'Conversación iniciada. El profesional verá tu mensaje y podrá responderte aquí.',
+        content: 'Conversación iniciada.',
         createdAt: now()
       }
     ]

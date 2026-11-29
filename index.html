@@ -177,6 +177,37 @@
           </div>
 
           <!-- Subscription panel for pro users -->
+          <section id="pro-inbox" class="dash-panel inbox" aria-labelledby="inbox-title">
+            <h3 id="inbox-title" class="dash-panel__title"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Mensajes</h3>
+            <div class="inbox__layout" id="inbox-layout">
+              <div class="inbox__list-pane" id="inbox-list-pane">
+                <ul class="inbox__list" id="inbox-list"></ul>
+                <p class="inbox__empty" id="inbox-empty" hidden>Todavía no tienes conversaciones. Cuando un cliente te escriba, aparecerá aquí.</p>
+              </div>
+              <div class="inbox__thread-pane" id="inbox-thread" hidden>
+                <div class="inbox__thread-head">
+                  <button type="button" class="btn btn-ghost inbox__back" id="inbox-back">‹ Volver</button>
+                  <strong id="inbox-thread-title"></strong>
+                </div>
+                <div class="inbox__messages" id="inbox-messages" role="log" aria-live="polite"></div>
+                <p class="inbox__error" id="inbox-error" role="alert" hidden></p>
+                <form class="inbox__form" id="inbox-form">
+                  <label class="sr-only" for="inbox-input">Escribe una respuesta</label>
+                  <input id="inbox-input" type="text" maxlength="280" autocomplete="off" placeholder="Escribe una respuesta…" required>
+                  <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+              </div>
+              <p class="inbox__placeholder" id="inbox-placeholder">Selecciona una conversación para leerla y responder.</p>
+            </div>
+          </section>
+
+          <section id="pro-requests" class="dash-panel" aria-labelledby="requests-title">
+            <h3 id="requests-title" class="dash-panel__title"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Solicitudes de contratación</h3>
+            <p class="inbox__error" id="requests-error" role="alert" hidden></p>
+            <div class="requests__list" id="requests-list"></div>
+            <p class="inbox__empty" id="requests-empty" hidden>Todavía no has recibido solicitudes. Cuando un cliente te contrate, aparecerá aquí.</p>
+          </section>
+
           <div id="subscription-panel" class="subscription-panel">
             <h3 class="subscription-panel__title">Suscripciones HoDe</h3>
             <p class="subscription-panel__desc">Destaca tu perfil, obtén más publicaciones y accede a beneficios exclusivos.</p>
@@ -963,6 +994,7 @@
   <script src="js/modules/ui-panels.js"></script>
   <script src="js/modules/geolocation.js"></script>
   <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/pro-inbox.js"></script>
   <script src="js/modules/dashboard-nav.js"></script>
   <script src="js/modules/testimonials.js"></script>
   <script src="js/modules/notifications.js"></script>

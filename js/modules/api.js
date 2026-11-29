@@ -221,6 +221,12 @@
     async createHiring(payload) {
       return request('/api/hirings', { method: 'POST', body: JSON.stringify(payload) }, true, true);
     },
+    async listReceivedHirings() {
+      return request('/api/hirings/received', { method: 'GET' }, true, true);
+    },
+    async openChatFromHiring(hiringId) {
+      return request('/api/chats/open-from-hiring', { method: 'POST', body: JSON.stringify({ hiringId }) }, true, true);
+    },
     async updateHiringStatus(id, status) {
       return request('/api/hirings/' + id + '/status', { method: 'PATCH', body: JSON.stringify({ status }) }, true, true);
     },

@@ -57,6 +57,13 @@ ok('el profesional VE el chat en su bandeja', (await call('/api/chats',{token:p.
 ok('el profesional RESPONDE', (await call(`/api/chats/${chat.json.id}/messages`,{method:'POST',token:p.json.accessToken,body:{content:'Hola, claro'}})).status===201);
 ok('un tercero NO puede leer el chat', (await call(`/api/chats/${chat.json.id}/messages`,{token:b.json.accessToken})).status===404);
 ok('el cliente recibió notificación del mensaje del profesional', (await call('/api/notifications',{token:a.json.accessToken})).json.some(n=>n.type==='chat'));
+// 8a chat iniciado por el profesional desde una solicitud
+ok('profesional abre chat desde una solicitud suya', (await call('/api/chats/open-from-hiring',{method:'POST',token:p.json.accessToken,body:{hiringId:hid}})).status===201);
+ok('otro profesional NO puede abrir chat de una solicitud ajena', (await call('/api/chats/open-from-hiring',{method:'POST',token:b.json.accessToken,body:{hiringId:hid}})).status===404);
+ok('un cliente NO puede usar open-from-hiring', (await call('/api/chats/open-from-hiring',{method:'POST',token:a.json.accessToken,body:{hiringId:hid}})).status===404);
+const inboxList=(await call('/api/chats',{token:p.json.accessToken})).json;
+ok('la bandeja del profesional trae clientId y nombre del cliente', inboxList.some(c=>c.role==='worker'&&typeof c.clientId==='number'&&/Cli/.test(c.counterpartName)), JSON.stringify(inboxList[0]));
+ok('el cliente NO recibe el clientId de otros', !(await call('/api/chats',{token:a.json.accessToken})).json.some(c=>'clientId' in c));
 // 8b foto de perfil
 const PNG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 ok('foto: formato no permitido (svg) rechazado', (await call('/api/auth/me/avatar',{method:'PUT',token:p.json.accessToken,body:{image:'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4='}})).status===400);
